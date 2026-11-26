@@ -61,9 +61,6 @@ export default definePreview({
         date: /Date$/i,
       },
     },
-    designToken: {
-      defaultTab: 'Colors',
-    },
     docs: { container: ThemedDocsContainer },
   },
 
