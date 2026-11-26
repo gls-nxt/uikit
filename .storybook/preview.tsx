@@ -7,7 +7,6 @@ import { definePreview } from '@storybook/react-vite';
 import type { PropsWithChildren } from 'react';
 import '../lib/fonts/index.css';
 import '../lib/tokens/index.css';
-import '../lib/tokens/primitiveColorNew.css';
 import { dark, light, systemTheme } from './theme';
 
 // The unity tokens follow the system colour scheme unless <html data-theme> overrides it.
