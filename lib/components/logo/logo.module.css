@@ -16,12 +16,21 @@
     fill: var(--unity-color-gls-blue);
   }
 
+  /* Invert in dark mode. The selectors match how the Unity tokens pick the theme. */
+  [data-theme="dark"] .logo--allow-dark-mode.logo--theme-light .letters {
+    fill: var(--unity-color-gls-blue);
+  }
+
+  [data-theme="dark"] .logo--allow-dark-mode.logo--theme-dark .letters {
+    fill: var(--unity-color-base-white);
+  }
+
   @media (prefers-color-scheme: dark) {
-    .logo--allow-dark-mode.logo--theme-light .letters {
+    :root:not([data-theme="light"]) .logo--allow-dark-mode.logo--theme-light .letters {
       fill: var(--unity-color-gls-blue);
     }
 
-    .logo--allow-dark-mode.logo--theme-dark .letters {
+    :root:not([data-theme="light"]) .logo--allow-dark-mode.logo--theme-dark .letters {
       fill: var(--unity-color-base-white);
     }
   }
