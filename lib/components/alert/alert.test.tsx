@@ -48,6 +48,11 @@ describe('Alert Component', () => {
     expect(alertElement).toHaveClass(styles['alert--warning']);
   });
 
+  it('renders without a shadow by default', () => {
+    const { container } = renderAlert();
+    expect(container.firstChild).toHaveClass(styles['alert--no-shadow']);
+  });
+
   it('renders close button when showClose is true', () => {
     renderAlert({ closeLabel: 'Close', 'data-testid': 'testAlert', showClose: true });
     const closeButton = screen.getByTestId('testAlertClose');
