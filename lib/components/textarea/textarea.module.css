@@ -132,7 +132,7 @@
   .textareaRoot:has(.textarea:disabled) {
     cursor: not-allowed;
     background-color: var(--unity-color-surface-tertiary-disabled);
-    border-color: var(--unity-color-border-disabled);
+    box-shadow: 0 0 0 1px var(--unity-color-border-disabled);
   }
 
   .textarea:disabled {
