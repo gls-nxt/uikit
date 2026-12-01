@@ -26,10 +26,10 @@
     color: var(--unity-color-text-on-action);
     background-color: var(--unity-color-surface-brand-strong);
   }
-  .button--primary:hover:not(:disabled, .button--loading) {
+  .button--primary:hover:where(:not(:disabled, .button--loading)) {
     background-color: var(--unity-color-surface-brand-strong-hover);
   }
-  .button--primary:active:not(:disabled, .button--loading) {
+  .button--primary:active:where(:not(:disabled, .button--loading)) {
     background-color: var(--unity-color-surface-brand-strong-pressed);
   }
   /* Loading keeps the idle colours */
@@ -42,10 +42,10 @@
     color: var(--unity-color-text-default);
     background-color: var(--unity-color-surface-secondary);
   }
-  .button--secondary:hover:not(:disabled, .button--loading) {
+  .button--secondary:hover:where(:not(:disabled, .button--loading)) {
     background-color: var(--unity-color-surface-secondary-hover);
   }
-  .button--secondary:active:not(:disabled, .button--loading) {
+  .button--secondary:active:where(:not(:disabled, .button--loading)) {
     background-color: var(--unity-color-surface-secondary-pressed);
   }
   /* Loading keeps the idle colours */
@@ -59,10 +59,10 @@
     background-color: var(--unity-color-surface-tertiary);
     border: 1px solid var(--unity-color-border-default);
   }
-  .button--tertiary:hover:not(:disabled, .button--loading) {
+  .button--tertiary:hover:where(:not(:disabled, .button--loading)) {
     background-color: var(--unity-color-surface-tertiary-hover);
   }
-  .button--tertiary:active:not(:disabled, .button--loading) {
+  .button--tertiary:active:where(:not(:disabled, .button--loading)) {
     background-color: var(--unity-color-surface-tertiary-pressed);
   }
   /* Loading keeps the idle colours */
@@ -76,10 +76,10 @@
     color: var(--unity-color-text-error);
     background-color: var(--unity-color-surface-error-subtle);
   }
-  .button--destructive:hover:not(:disabled, .button--loading) {
+  .button--destructive:hover:where(:not(:disabled, .button--loading)) {
     background-color: var(--unity-color-surface-error-subtle-hover);
   }
-  .button--destructive:active:not(:disabled, .button--loading) {
+  .button--destructive:active:where(:not(:disabled, .button--loading)) {
     background-color: var(--unity-color-surface-error-subtle-pressed);
   }
   /* Loading keeps the idle colours */
@@ -93,7 +93,7 @@
     background-color: color-mix(in srgb, var(--unity-color-surface-on-action) 15%, transparent);
     backdrop-filter: blur(8px);
   }
-  .button--blurred:hover:not(:disabled, .button--loading) {
+  .button--blurred:hover:where(:not(:disabled, .button--loading)) {
     background-color: color-mix(in srgb, var(--unity-color-surface-on-action) 30%, transparent);
   }
   .button--blurred.button--loading,
