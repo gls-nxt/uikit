@@ -35,6 +35,11 @@ describe('RadioGroup Component', () => {
     expect(screen.getByRole('radiogroup')).toHaveAttribute('aria-invalid', 'true');
   });
 
+  it('keeps the caller aria-invalid when error is not set', () => {
+    render(<RadioGroup aria-invalid options={['A']} />);
+    expect(screen.getByRole('radiogroup')).toHaveAttribute('aria-invalid', 'true');
+  });
+
   it('renders with disabled option', () => {
     const options = [
       { label: 'Option 1', value: '1' },

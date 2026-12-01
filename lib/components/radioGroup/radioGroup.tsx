@@ -38,7 +38,7 @@ export const RadioGroup = ({
   return (
     <RadixRadioGroup.Root
       {...props}
-      aria-invalid={error || undefined}
+      aria-invalid={error || props['aria-invalid']}
       className={combinedClassName}
       data-testid={dataTestId}
       ref={ref}
