@@ -1,7 +1,7 @@
 import * as RadixTooltip from '@radix-ui/react-tooltip';
 import type { Prettify } from '@utils/types';
 import { cx } from 'class-variance-authority';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 
 import { useOptionalDialogContext } from '../dialog/dialogContext';
 import {
@@ -62,6 +62,7 @@ export const Tooltip = ({
   ...props
 }: TooltipProps) => {
   const [internalOpen, setInternalOpen] = useState(defaultOpen ?? false);
+  const isTouchTapRef = useRef(false);
   const dialogContext = useOptionalDialogContext();
   const isOpen = open !== undefined ? open : internalOpen;
   const portalContainer = dialogContext?.portalContainer ?? undefined;
@@ -78,6 +79,7 @@ export const Tooltip = ({
   };
 
   const handleTouchEnd = () => {
+    isTouchTapRef.current = true;
     const newOpen = !isOpen;
     if (open === undefined) {
       setInternalOpen(newOpen);
@@ -86,10 +88,19 @@ export const Tooltip = ({
     onOpenChange?.(newOpen);
   };
 
+  // Radix closes the tooltip on trigger click unless the event is default-prevented.
+  // A tap fires a synthetic click after touchend, which would undo the toggle.
+  const handleClick = (event: React.MouseEvent) => {
+    if (isTouchTapRef.current) {
+      isTouchTapRef.current = false;
+      event.preventDefault();
+    }
+  };
+
   return (
     <RadixTooltip.Provider delayDuration={delayDuration}>
       <RadixTooltip.Root onOpenChange={handleOpenChange} open={isOpen}>
-        <RadixTooltip.Trigger asChild onTouchEnd={handleTouchEnd}>
+        <RadixTooltip.Trigger asChild onClick={handleClick} onTouchEnd={handleTouchEnd}>
           {trigger}
         </RadixTooltip.Trigger>
         <RadixTooltip.Portal container={portalContainer}>

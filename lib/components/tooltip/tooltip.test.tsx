@@ -93,6 +93,30 @@ describe('Tooltip component', () => {
     expect(screen.getByTestId('tooltip')).toBeVisible();
   });
 
+  it('stays open when a tap ends with the synthetic click', () => {
+    renderTooltip();
+    const trigger = screen.getByTestId('tooltip-trigger');
+    fireEvent.touchEnd(trigger);
+    fireEvent.click(trigger);
+    expect(screen.getByTestId('tooltip')).toBeVisible();
+  });
+
+  it('closes on a second tap', () => {
+    renderTooltip();
+    const trigger = screen.getByTestId('tooltip-trigger');
+    fireEvent.touchEnd(trigger);
+    fireEvent.click(trigger);
+    fireEvent.touchEnd(trigger);
+    fireEvent.click(trigger);
+    expect(screen.queryByTestId('tooltip')).not.toBeInTheDocument();
+  });
+
+  it('still closes on a mouse click', () => {
+    renderTooltip({ defaultOpen: true });
+    fireEvent.click(screen.getByTestId('tooltip-trigger'));
+    expect(screen.queryByTestId('tooltip')).not.toBeInTheDocument();
+  });
+
   it('renders with data-testid', () => {
     renderTooltip({
       'data-testid': 'tooltip',
