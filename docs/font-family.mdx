@@ -14,9 +14,10 @@ You can import the font as a CSS file in your project, similar to the design tok
 ```js
 // e.g. app/layout.tsx
 import '@gls-nxt/uikit/fonts';
+import '@gls-nxt/uikit/tokens';
 ```
 
-Import it once near your application root. That makes the packaged `@font-face` rules available globally.
+Import both once near your application root. The fonts import adds the `@font-face` rules. The tokens import defines `--unity-font-body`.
 
 ```css
 body {
