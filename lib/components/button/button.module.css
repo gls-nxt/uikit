@@ -106,7 +106,7 @@
   .button--sm {
     gap: calc(var(--unity-spacing-1) * 1.5);
     max-height: 2.375rem;
-    padding: calc(var(--unity-spacing-10) / 4) var(--unity-spacing-5);
+    padding: calc((var(--unity-spacing-10) + var(--unity-spacing-1)) / 4) var(--unity-spacing-5); /* 11px */
     font-size: var(--unity-font-size-14);
     line-height: 1rem;
     letter-spacing: var(--unity-font-letter-spacing-3);
