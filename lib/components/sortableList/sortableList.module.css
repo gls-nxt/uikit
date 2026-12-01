@@ -19,6 +19,7 @@
     gap: var(--unity-spacing-3);
     align-items: center;
     padding: var(--unity-spacing-2) var(--unity-spacing-1);
+    color: var(--unity-color-text-default);
     /* Avoid touch scrolling hijacking the pointer drag on the handle. */
     touch-action: manipulation;
     background-color: var(--unity-color-surface-base-2);
