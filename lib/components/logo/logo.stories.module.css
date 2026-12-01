@@ -5,8 +5,13 @@
   background: var(--unity-color-surface-base-2);
 }
 
+/* Same theme selectors as the logo, so the letters stay visible. */
+[data-theme="dark"] .allow-dark-mode {
+  background: var(--unity-color-gls-blue);
+}
+
 @media (prefers-color-scheme: dark) {
-  .allow-dark-mode {
+  :root:not([data-theme="light"]) .allow-dark-mode {
     background: var(--unity-color-gls-blue);
   }
 }
