@@ -213,7 +213,7 @@ function StripItem({
 }
 
 function getShadeKey(name: string): string {
-  const match = name.match(/(-?\d+)$/);
+  const match = name.match(/(\d+)$/);
   return match ? match[1] : name;
 }
 
@@ -266,6 +266,10 @@ export function ColorPalette({
         shadeKeys.push(key);
       }
     }
+  }
+  // A shade that only one ramp has (e.g. gray-dark-850) lands at the end, so put the rows in shade order.
+  if (shadeKeys.every((key) => /^\d+$/.test(key))) {
+    shadeKeys.sort((a, b) => Number(a) - Number(b));
   }
 
   // Map each group's colors by shade key
