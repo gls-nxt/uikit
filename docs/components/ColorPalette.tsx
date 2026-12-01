@@ -26,8 +26,10 @@ function deriveLabel(tokens: string[], prefix: string): string {
   const first = tokens[0] ?? '';
   const varName = first.startsWith('--') ? first : `--${first}`;
   const stripped = varName.startsWith(prefix) ? varName.slice(prefix.length) : varName.slice(2);
-  const segment = stripped.split('-')[0];
-  return segment.charAt(0).toUpperCase() + segment.slice(1);
+  const [segment, variant] = stripped.split('-');
+  // Keep the dark ramp distinct, e.g. blue-dark-100 is "Blue dark", not "Blue".
+  const name = variant === 'dark' ? `${segment} dark` : segment;
+  return name.charAt(0).toUpperCase() + name.slice(1);
 }
 
 function normalizeGroups(groups: string[][], prefix: string): ColorGroup[] {
