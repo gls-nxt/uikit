@@ -63,6 +63,7 @@ export const Tooltip = ({
 }: TooltipProps) => {
   const [internalOpen, setInternalOpen] = useState(defaultOpen ?? false);
   const isTouchTapRef = useRef(false);
+  const wasOpenOnPointerDownRef = useRef<boolean | null>(null);
   const dialogContext = useOptionalDialogContext();
   const isOpen = open !== undefined ? open : internalOpen;
   const portalContainer = dialogContext?.portalContainer ?? undefined;
@@ -78,9 +79,15 @@ export const Tooltip = ({
     onOpenChange?.(newOpen);
   };
 
+  // Radix closes an open tooltip on pointerdown, before touchend, so toggle from the earlier state.
+  const handlePointerDown = () => {
+    wasOpenOnPointerDownRef.current = isOpen;
+  };
+
   const handleTouchEnd = () => {
     isTouchTapRef.current = true;
-    const newOpen = !isOpen;
+    const newOpen = !(wasOpenOnPointerDownRef.current ?? isOpen);
+    wasOpenOnPointerDownRef.current = null;
     if (open === undefined) {
       setInternalOpen(newOpen);
     }
@@ -100,7 +107,12 @@ export const Tooltip = ({
   return (
     <RadixTooltip.Provider delayDuration={delayDuration}>
       <RadixTooltip.Root onOpenChange={handleOpenChange} open={isOpen}>
-        <RadixTooltip.Trigger asChild onClick={handleClick} onTouchEnd={handleTouchEnd}>
+        <RadixTooltip.Trigger
+          asChild
+          onClick={handleClick}
+          onPointerDown={handlePointerDown}
+          onTouchEnd={handleTouchEnd}
+        >
           {trigger}
         </RadixTooltip.Trigger>
         <RadixTooltip.Portal container={portalContainer}>

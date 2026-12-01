@@ -40,6 +40,12 @@ describe('Tooltip component', () => {
     );
   };
 
+  const tap = (element: HTMLElement) => {
+    fireEvent.pointerDown(element);
+    fireEvent.touchEnd(element);
+    fireEvent.click(element);
+  };
+
   // There is an open issue mentioned here: https://github.com/radix-ui/primitives/issues/3034
   // that refers to the tooltipContent being rendered twice in the DOM
 
@@ -96,18 +102,15 @@ describe('Tooltip component', () => {
   it('stays open when a tap ends with the synthetic click', () => {
     renderTooltip();
     const trigger = screen.getByTestId('tooltip-trigger');
-    fireEvent.touchEnd(trigger);
-    fireEvent.click(trigger);
+    tap(trigger);
     expect(screen.getByTestId('tooltip')).toBeVisible();
   });
 
   it('closes on a second tap', () => {
     renderTooltip();
     const trigger = screen.getByTestId('tooltip-trigger');
-    fireEvent.touchEnd(trigger);
-    fireEvent.click(trigger);
-    fireEvent.touchEnd(trigger);
-    fireEvent.click(trigger);
+    tap(trigger);
+    tap(trigger);
     expect(screen.queryByTestId('tooltip')).not.toBeInTheDocument();
   });
 
