@@ -179,10 +179,10 @@
     color: var(--unity-color-icon-on-action);
     background-color: var(--unity-color-surface-success-strong);
 
-    &:hover:not(:disabled) {
+    &:hover:not(:disabled, .iconButton--loading) {
       background-color: var(--unity-color-surface-success-strong-hover);
     }
-    &:active:not(:disabled) {
+    &:active:not(:disabled, .iconButton--loading) {
       background-color: var(--unity-color-surface-success-strong-pressed);
     }
     /* Loading keeps the idle colours */
@@ -196,10 +196,10 @@
     color: var(--unity-color-icon-action);
     background-color: var(--unity-color-surface-brand-subtle);
 
-    &:hover:not(:disabled) {
+    &:hover:not(:disabled, .iconButton--loading) {
       background-color: var(--unity-color-surface-brand-subtle-hover);
     }
-    &:active:not(:disabled) {
+    &:active:not(:disabled, .iconButton--loading) {
       background-color: var(--unity-color-surface-brand-subtle-pressed);
     }
     /* Loading keeps the idle colours */
@@ -216,7 +216,7 @@
     &:hover:where(:not(:disabled, .iconButton--loading)) {
       background-color: var(--unity-color-surface-tertiary-hover);
     }
-    &:active:not(:disabled) {
+    &:active:not(:disabled, .iconButton--loading) {
       background-color: var(--unity-color-surface-tertiary-pressed);
     }
     &:disabled:not(.iconButton--loading) {
