@@ -3,7 +3,7 @@
     padding: var(--unity-spacing-4); /* Default padding */
     overflow: hidden;
     color: var(--unity-color-text-default);
-    background-color: var(--unity-color-surface-base-3);
+    background-color: var(--unity-color-surface-base-2);
     border: var(--unity-border-width-sm) solid var(--unity-color-border-subtle);
     transition: box-shadow 0.2s ease;
   }
@@ -14,6 +14,15 @@
       0 9px 9px var(--unity-color-shadow-3),
       0 2px 5px var(--unity-color-shadow-2),
       0 20px 12px var(--unity-color-shadow-1);
+  }
+
+  /* The shadow grows with the card: xsmall and small use shadow/xs, large uses shadow/lg */
+  .card--raised.card--sm,
+  .card--raised.card--md {
+    box-shadow: var(--uikit-shadow-xs);
+  }
+  .card--raised.card--xl {
+    box-shadow: var(--uikit-shadow-lg);
   }
 
   /* Size variants for border-radius */

@@ -20,8 +20,10 @@
   .item {
     box-sizing: border-box;
     display: flex;
+    gap: var(--unity-spacing-3);
     align-items: center;
     width: 100%;
+    min-height: 2.875rem; /* 46px */
     padding: var(--unity-spacing-3) var(--unity-spacing-3);
     font-size: var(--unity-label-3-font-size);
     line-height: var(--unity-label-3-line-height);
@@ -47,5 +49,15 @@
     &:hover {
       background-color: var(--unity-color-surface-tertiary-hover);
     }
+
+    &[aria-selected="true"] {
+      background-color: var(--unity-color-surface-secondary-hover);
+    }
+  }
+
+  .check {
+    flex-shrink: 0;
+    margin-left: auto;
+    color: var(--unity-color-icon-default);
   }
 }

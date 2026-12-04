@@ -8,8 +8,11 @@
   --uikit-shadow-md:
     0 4px 9px var(--unity-color-shadow-4), 0 16px 16px var(--unity-color-shadow-2),
     0 35px 21px var(--unity-color-shadow-2);
+  --uikit-shadow-lg:
+    0 6px 13px var(--unity-color-shadow-4), 0 20px 25px var(--unity-color-shadow-4),
+    0 56px 34px var(--unity-color-shadow-2), 0 80px 40px var(--unity-color-shadow-1);
   --uikit-ring-default: 0 0 0 1px var(--unity-color-border-default);
-  --uikit-ring-disabled: 0 0 0 1px var(--unity-color-border-disabled);
+  --uikit-ring-disabled: 0 0 0 1px var(--unity-color-border-subtle);
   --uikit-ring-focus:
     0 0 0 1.5px var(--unity-color-border-subtle), 0 0 0 3.5px var(--unity-color-border-focus);
   --uikit-ring-error:
