@@ -34,7 +34,8 @@
   "module": "dist/main.js",
   "types": "dist/main.d.ts",
   "files": [
-    "dist"
+    "dist",
+    "UPGRADING.md"
   ],
   "scripts": {
     "build": "pnpm generate:icons && vite build",
