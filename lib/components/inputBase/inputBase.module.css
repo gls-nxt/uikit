@@ -51,17 +51,14 @@
 
   .input:focus {
     outline-width: 2px;
-    box-shadow:
-      0 0 0 1.5px var(--unity-color-border-subtle),
-      0 0 0 3.5px var(--unity-color-border-focus);
+    box-shadow: var(--uikit-ring-focus);
   }
 
   [aria-invalid="true"],
   [aria-invalid="true"]:focus {
     box-shadow:
       0 0 0 1px var(--unity-color-border-default),
-      0 0 0 1.5px var(--unity-color-border-subtle),
-      0 0 0 3.5px var(--unity-color-border-error);
+      var(--uikit-ring-error);
   }
 
   .input:disabled {

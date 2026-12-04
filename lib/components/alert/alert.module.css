@@ -7,10 +7,7 @@
     max-width: calc(var(--gls-max-width) - var(--unity-spacing-6) * 2);
     padding: var(--unity-spacing-4);
     border-radius: var(--unity-radius-lg);
-    box-shadow:
-      0 4px 9px var(--unity-color-effects-shadow-4),
-      0 16px 16px var(--unity-color-effects-shadow-2),
-      0 35px 21px var(--unity-color-effects-shadow-2);
+    box-shadow: var(--uikit-shadow-md);
   }
 
   .alert--no-shadow {

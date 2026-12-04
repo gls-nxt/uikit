@@ -15,10 +15,7 @@
     background-color: var(--unity-color-surface-base-4);
     border: 1px solid var(--unity-color-border-subtle);
     border-radius: var(--unity-radius-lg);
-    box-shadow:
-      0 4px 9px var(--unity-color-effects-shadow-4),
-      0 16px 16px var(--unity-color-effects-shadow-2),
-      0 35px 21px var(--unity-color-effects-shadow-2);
+    box-shadow: var(--uikit-shadow-md);
   }
 
   .arrow {

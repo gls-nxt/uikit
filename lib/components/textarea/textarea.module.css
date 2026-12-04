@@ -105,27 +105,20 @@
   /* Focus ring */
   .textareaRoot:has(.textarea:focus) {
     outline-width: 2px;
-    box-shadow:
-      0 0 0 1.5px var(--unity-color-border-subtle),
-      0 0 0 3.5px var(--unity-color-border-focus);
+    box-shadow: var(--uikit-ring-focus);
   }
 
   /* Error state — resting: default ring + error ring */
   .textareaRoot--error {
     box-shadow:
       0 0 0 1px var(--unity-color-border-default),
-      0 0 0 1.5px var(--unity-color-border-subtle),
-      0 0 0 3.5px var(--unity-color-border-error);
+      var(--uikit-ring-error);
   }
 
   /* Error state — focused: swap default ring for focus ring so the focus indicator
      is never suppressed (WCAG 2.4.7 Focus Visible / 2.4.11 Focus Appearance) */
   .textareaRoot--error:has(.textarea:focus) {
-    box-shadow:
-      0 0 0 1.5px var(--unity-color-border-subtle),
-      0 0 0 3.5px var(--unity-color-border-focus),
-      0 0 0 1.5px var(--unity-color-border-subtle),
-      0 0 0 3.5px var(--unity-color-border-error);
+    box-shadow: var(--uikit-ring-focus);
   }
 
   /* Disabled state */
