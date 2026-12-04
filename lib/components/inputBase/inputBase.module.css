@@ -54,11 +54,15 @@
     box-shadow: var(--uikit-ring-focus);
   }
 
-  [aria-invalid="true"],
-  [aria-invalid="true"]:focus {
+  .input[aria-invalid="true"] {
     box-shadow:
       0 0 0 1px var(--unity-color-border-default),
       var(--uikit-ring-error);
+  }
+
+  /* Show the focus ring in the error state too (WCAG 2.4.7), as the textarea does. */
+  .input[aria-invalid="true"]:focus {
+    box-shadow: var(--uikit-ring-focus);
   }
 
   .input:disabled {
