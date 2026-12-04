@@ -4,7 +4,7 @@
     display: flex;
     align-items: flex-start;
     width: 100%;
-    max-width: calc(var(--gls-max-width) - var(--unity-spacing-6) * 2);
+    max-width: calc(var(--unity-breakpoints-xl) - var(--unity-spacing-6) * 2);
     padding: var(--unity-spacing-4);
     border-radius: var(--unity-radius-lg);
     box-shadow: var(--uikit-shadow-md);
