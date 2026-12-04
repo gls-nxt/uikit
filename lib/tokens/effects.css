@@ -1,4 +1,4 @@
-/* Shadows and focus rings built from the Unity colour tokens.
+/* Shadows and rings built from the Unity colour tokens.
  * Also declared on [data-theme] so a themed subtree resolves its own colours. */
 :root,
 [data-theme] {
@@ -8,6 +8,8 @@
   --uikit-shadow-md:
     0 4px 9px var(--unity-color-effects-shadow-4), 0 16px 16px var(--unity-color-effects-shadow-2),
     0 35px 21px var(--unity-color-effects-shadow-2);
+  --uikit-ring-default: 0 0 0 1px var(--unity-color-border-default);
+  --uikit-ring-disabled: 0 0 0 1px var(--unity-color-border-disabled);
   --uikit-ring-focus:
     0 0 0 1.5px var(--unity-color-border-subtle), 0 0 0 3.5px var(--unity-color-border-focus);
   --uikit-ring-error:
