@@ -4,25 +4,34 @@
   }
 
   .logo .dot {
-    fill: var(--gls-color-brand-yellow);
+    fill: var(--unity-color-gls-yellow);
   }
 
   /* Color variants */
   .logo--theme-light .letters {
-    fill: var(--gls-color-text-inverted);
+    fill: var(--unity-color-base-white);
   }
 
   .logo--theme-dark .letters {
-    fill: var(--gls-color-brand-blue);
+    fill: var(--unity-color-gls-blue);
+  }
+
+  /* Invert in dark mode. The selectors match how the Unity tokens pick the theme. */
+  [data-theme="dark"] .logo--allow-dark-mode.logo--theme-light .letters {
+    fill: var(--unity-color-gls-blue);
+  }
+
+  [data-theme="dark"] .logo--allow-dark-mode.logo--theme-dark .letters {
+    fill: var(--unity-color-base-white);
   }
 
   @media (prefers-color-scheme: dark) {
-    .logo--allow-dark-mode.logo--theme-light .letters {
-      fill: var(--gls-color-brand-blue);
+    :root:not([data-theme="light"]) .logo--allow-dark-mode.logo--theme-light .letters {
+      fill: var(--unity-color-gls-blue);
     }
 
-    .logo--allow-dark-mode.logo--theme-dark .letters {
-      fill: var(--gls-color-text-inverted);
+    :root:not([data-theme="light"]) .logo--allow-dark-mode.logo--theme-dark .letters {
+      fill: var(--unity-color-base-white);
     }
   }
 }
