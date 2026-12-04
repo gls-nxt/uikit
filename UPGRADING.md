@@ -1,8 +1,12 @@
-# Upgrade to @gls-nxt/uikit 7.1.0
+# Upgrade to @gls-nxt/uikit 8.0.0
 
-Instructions for an agent that upgrades an app from `@gls-nxt/uikit` 6.x or 7.0.0 to 7.1.0. The 7.0.0 release added the Unity design tokens next to the old ones and broke nothing, so both start points follow the same steps.
+Instructions for an agent that upgrades an app from `@gls-nxt/uikit` 6.x, 7.0.0 or 7.1.0 to 8.0.0.
 
-In 7.1.0, every component takes its colours, sizes and type from the Unity design tokens (`--unity-*`, from `@gls-nxt/design-tokens`). Components follow the system light or dark mode. The old `--gls-*` tokens still ship, but no component reads them, and a later major version removes them.
+- 7.0.0 added the Unity design tokens next to the old ones and broke nothing.
+- 7.1.0 moved every component to the Unity design tokens (`--unity-*`, from `@gls-nxt/design-tokens`). Components follow the system light or dark mode.
+- 8.0.0 removes the old `--gls-*` tokens, apart from `--gls-max-width`. It also aligns the components with Design Library V3 in Figma.
+
+All three start points follow the same steps. An app on 7.1.0 has usually done steps 2 to 6 already: run each check, and move on when it passes.
 
 Work through the steps in order. Each step ends with its completion check.
 
@@ -10,11 +14,11 @@ Work through the steps in order. Each step ends with its completion check.
 
 ### 1. Install
 
-Set `@gls-nxt/uikit` to `^7.1.0` and install. The new dependency `@gls-nxt/design-tokens` comes from GitHub Packages, the same registry as uikit, so the existing `@gls-nxt` registry setup covers it.
+Set `@gls-nxt/uikit` to `^8.0.0` and install. The new dependency `@gls-nxt/design-tokens` comes from GitHub Packages, the same registry as uikit, so the existing `@gls-nxt` registry setup covers it.
 
 If pnpm rejects `@gls-nxt/design-tokens` because it is newer than `minimumReleaseAge`, add it to `minimumReleaseAgeExclude` in `pnpm-workspace.yaml`.
 
-**Done when** the install succeeds and the lockfile lists `@gls-nxt/uikit` 7.1.0 and `@gls-nxt/design-tokens` 1.x.
+**Done when** the install succeeds and the lockfile lists `@gls-nxt/uikit` 8.0.0 and `@gls-nxt/design-tokens` 1.x.
 
 ### 2. Load the tokens and fonts once
 
@@ -46,17 +50,19 @@ Text sizes now depend on `data-viewport` on `<html>`. With no attribute, compone
 
 **Done when** `<html>` has the `data-viewport` value for the app's target, or has none for desktop.
 
-### 5. Replace the removed `light` colour
+### 5. Replace the removed and deprecated colours
 
-Typography and Spinner no longer accept `color="light"`. Use `color="muted"`, which renders the same colour. TypeScript reports each use.
+Typography and Spinner no longer accept `color="light"`. Use `color="muted"`. TypeScript reports each use.
 
 Icon still has its own `light` colour, which differs from Icon `muted`. Keep Icon as it is.
 
-**Done when** the typecheck passes and no `<Typography>` or `<Spinner>` passes `color="light"`.
+IconButton `color="ghost"` is deprecated. Replace it with `color="text"`, which looks the same. A later major version removes `ghost`.
+
+**Done when** the typecheck passes, no `<Typography>` or `<Spinner>` passes `color="light"`, and no `<IconButton>` passes `color="ghost"`.
 
 ### 6. Replace the removed font shorthands
 
-7.0.0 defined 17 font shorthands at `:root` in the Typography CSS. 7.1.0 removes them. Replace each `font: var(--gls-font-<style>-<n>)` with the Unity text style tokens:
+7.0.0 defined 17 font shorthands at `:root` in the Typography CSS. 7.1.0 removed them. Replace each `font: var(--gls-font-<style>-<n>)` with the Unity text style tokens:
 
 ```css
 /* before */
@@ -82,7 +88,9 @@ Each text style has `-font-size` and `-line-height` tokens. Heading and body sty
 
 ### 7. Move app CSS from `--gls-*` to `--unity-*`
 
-The `--gls-*` tokens still work in 7.1.0, but they have no dark mode and a later major version removes them. Move every use now. The mapping is in [Token mapping](#token-mapping).
+8.0.0 no longer ships the `--gls-*` tokens. A `var(--gls-…)` left in the app resolves to nothing, so the property falls back to its inherited or initial value, often with no warning. Move every use. The mapping is in [Token mapping](#token-mapping).
+
+Only `--gls-max-width` and the `@custom-media` breakpoints (`--medium`, `--large`, `--xlarge`) still ship.
 
 Many old colour tokens map to different Unity tokens depending on the **role**: what the colour paints (text, icon, border or surface), and its state. Pick the Unity token by role. Every token in `node_modules/@gls-nxt/design-tokens/dist/tokens.css` has a comment that names its role.
 
@@ -94,7 +102,9 @@ Search the app for each pattern below and apply the fix.
 
 | Pattern in the app | What changed | Fix |
 | --- | --- | --- |
-| Redefines a `--gls-*` token to restyle components, for example `:root { --gls-color-surface-primary: … }` | Components read `--unity-*` tokens now, so the override does nothing. | Redefine the matching `--unity-*` token, or style the component through its `className`. |
+| Redefines a `--gls-*` token to restyle components, for example `:root { --gls-color-surface-primary: … }` | Components read `--unity-*` tokens, so the override does nothing. | Redefine the matching `--unity-*` token, or style the component through its `className`. |
+| Renders `<Alert>` inline and expects its shadow | Alert has no shadow by default now. Alerter still adds it to floating alerts. | Pass `shadow` where the app needs it. |
+| Finds the Toast close button by the label `toast-close-button`, for example in tests | The close button's accessible name is now `Close`. | Query by `Close`, or pass `closeLabel` to Toast and query by that. |
 | Styles `LabeledDetail` | Its styles moved into `@layer uikit`, like every other component. App styles in the `web` layer, or unlayered, now win over them. | Check that the app's rules still give the intended result. |
 | Relies on the error ring that InputBase CSS put on any element with `aria-invalid="true"` | That rule only targets the InputBase input now. | Style the app's own invalid fields. |
 
@@ -102,13 +112,29 @@ Search the app for each pattern below and apply the fix.
 
 ### 9. Verify
 
-Run the app's typecheck, tests and build. Then open the screens that use uikit components in light mode, and in dark mode if the app supports it. Compare them with [Visual changes](#visual-changes).
+Run the app's typecheck, tests and build. Then open the screens that use uikit components in light mode, and in dark mode if the app supports it. Compare them with [Visual changes](#visual-changes) and [Visual changes in 8.0.0](#visual-changes-in-800).
 
-**Done when** the typecheck, tests and build pass, and every visible difference from 7.0.0 appears in [Visual changes](#visual-changes).
+**Done when** the typecheck, tests and build pass, and every visible difference from the start version appears in those two lists.
 
 ## Reference
 
-### Breaking changes since 7.0.0
+### Breaking changes in 8.0.0
+
+1. **Removed tokens:** the `--gls-*` tokens are gone, apart from `--gls-max-width` (step 7).
+2. **Alert shadow:** inline alerts have no shadow by default (step 8).
+3. **Toast close label:** the close button is named `Close`, not `toast-close-button` (step 8).
+4. **Deprecated colour:** IconButton `ghost` is deprecated in favour of `text` (step 5).
+5. **Visual changes:** components follow Design Library V3. See [Visual changes in 8.0.0](#visual-changes-in-800).
+
+### New in 8.0.0
+
+- **Button and IconButton:** the `success`, `primary-light` and `text` colours.
+- **RadioGroup:** an `error` prop. It sets `aria-invalid` on the group and shows the same error ring as Checkbox.
+- **Toast and InformationBox:** a `closeLabel` prop for the close button's accessible name.
+- **ListBox and Combobox:** the selected option shows a fill and a check icon.
+- **Tokens:** `--uikit-shadow-lg`, next to `--uikit-shadow-xs` and `--uikit-shadow-md`.
+
+### Breaking changes in 7.1.0
 
 1. **Tokens:** all components read `--unity-*` tokens instead of `--gls-*` tokens (step 8).
 2. **Dark mode:** components follow the system colour mode unless `data-theme` sets it (step 3).
@@ -120,6 +146,8 @@ Run the app's typecheck, tests and build. Then open the screens that use uikit c
 8. **Visual changes:** many values change. See the list below.
 
 ### Visual changes
+
+These came in 7.1.0. An app on 7.1.0 already has them.
 
 **Colours**
 
@@ -165,6 +193,57 @@ Run the app's typecheck, tests and build. Then open the screens that use uikit c
 - **Typography:** `label` and `muted` look the same. `success-light` looks like `success`, and `error-muted` like `error`.
 - **Icon:** `inverted-hover` looks like `inverted`.
 
+### Visual changes in 8.0.0
+
+These align the components with Design Library V3.
+
+**Fixes**
+
+- **Alert:** the warning and error icons were swapped. Warning now shows the triangle and error the circle, like Toast and InformationBox.
+- **Badge (blue):** the text stays light on the blue fill in dark mode.
+- **Spinner:** `muted` uses the disabled icon colour.
+- **Dialog:** text follows dark mode. It stayed black before.
+- **Checkbox:** the disabled, checked mark is no longer white.
+
+**Sizes and spacing**
+
+- **Button:** fixed heights of 54, 48, 38 and 30px. Text styles label 2 to label 5. A 4px icon gap in the two small sizes. Extra small has 8px corners (was 4px). The default icon is 20px.
+- **IconButton:** the spinner matches the icon size.
+- **Toast:** padding 8/12/8/16px, minimum height 54px, 12px icon gap, 20px status icons and a small action button. The toaster is 454px wide (was 364px).
+- **InformationBox:** padding 12/16px.
+- **Textarea:** padding 12/16px.
+- **ListBox:** options are at least 46px tall. The Combobox list shows 7 rows (322px, was 232px).
+- **Menu and Combobox:** the popover sits 4px from its trigger.
+- **Switch:** small is 36 × 22px. The knob ends at the inner edge of the track in both sizes.
+- **Checkbox and radio:** 2px borders.
+- **Tooltip:** small has 4px corners. Medium is 146px wide and large 223px.
+
+**Type**
+
+- **Dialog title:** heading 3, medium weight, in the heading font.
+- **Alert, InformationBox and Toast titles:** label 3.
+- **Input and Textarea:** the floating label is label 5, and the helper and error text body 5. Textarea values are body 3.
+- **Input base text:** the default text colour. It was the link colour.
+- **MenuItem:** large items have -0.16px letter spacing. Small MenuHeading is label 4.
+- **Tooltip:** medium and large use the body 5 line height. The heading is label 4.
+
+**Colours and shadows**
+
+- **Dialog:** the base 4 surface and the large shadow (`--uikit-shadow-lg`). Footer buttons share the width, and a single button takes the right half.
+- **Card:** the base 2 surface. Small and medium raised cards use the extra small shadow, and extra large raised cards the large shadow.
+- **Alert:** inline alerts have no shadow (step 8).
+- **Input and Textarea:** a hover fill. The disabled border is the subtle border colour, and it shows now: the old disabled colour had no effect.
+- **Checkbox and radio:** disabled and checked controls use the disabled tertiary surface with a subtle icon mark.
+- **Switch:** the unchecked track has a 1px subtle border, or the disabled border when disabled. A disabled, checked knob uses the disabled secondary surface.
+- **MenuItem:** disabled items use the disabled tertiary surface and subtle text.
+- **ListBox and Combobox:** the selected option has a fill and a check icon.
+- **IconButton:** `tertiary` has a 1px default border.
+
+**Behaviour**
+
+- **Button and IconButton:** pressed states. A loading button keeps its idle colours, also when it renders as a link. Disabled `tertiary` buttons have no border.
+- **Toaster:** announces toasts with `aria-live="polite"`. It was `assertive`.
+
 ### Token mapping
 
 Scales keep their names unless the table says otherwise.
@@ -178,11 +257,14 @@ Scales keep their names unless the table says otherwise.
 | `--gls-letter-spacing-<n>` | `--unity-font-letter-spacing-<n>` | Same values. |
 | `--gls-font-weight-<name>` | `--unity-font-weight-<name>` | |
 | `--gls-icon-size-<n>` | `--unity-icon-size-<px>` | Named by pixel size: `--gls-icon-size-6` (1.25rem) → `--unity-icon-size-20`. |
-| `--gls-shadow-xs`, `--gls-shadow-md` | `--uikit-shadow-xs`, `--uikit-shadow-md` | From `@gls-nxt/uikit/tokens`. They follow dark mode. |
-| `--gls-ring-default`, `-focus`, `-error` | `--uikit-ring-default`, `-focus`, `-error` | Also `--uikit-ring-disabled`. |
-| `--gls-max-width` | `--unity-breakpoints-xl` | Same value, 1280px. |
+| `--gls-shadow-xs`, `-md`, `-lg` | `--uikit-shadow-xs`, `-md`, `-lg` | From `@gls-nxt/uikit/tokens`. They follow dark mode. There is no `sm` or `xl`: use the nearest size. |
+| `--gls-ring-default`, `-focus`, `-error` | `--uikit-ring-default`, `-focus`, `-error` | Also `--uikit-ring-disabled`, which uses the subtle border colour. |
+| `--gls-font-family` | `--unity-font-body` | `--unity-font-heading` for headings. |
+| `--gls-max-width` | `--unity-breakpoints-xl` | Same value, 1280px. `--gls-max-width` still ships, so this move is optional. |
 
 **Colours by role.** The components moved like this. Where a row lists more than one token, pick by role.
+
+For an old token that no row lists, read the role comments in `node_modules/@gls-nxt/design-tokens/dist/tokens.css` and pick the token for that role. This covers the primitive scales (`--gls-color-blue-500`, `--gls-color-neutrals-200` and the like) and `--gls-new-color-*`. Do not swap them for the Unity primitive of the same name: the values differ, for example blue 500 is `#061ab1` in uikit and `#8692db` in Unity, and primitives have no dark mode.
 
 | Old token | New token |
 | --- | --- |
@@ -211,4 +293,6 @@ Scales keep their names unless the table says otherwise.
 | `--gls-color-background-overlay` | `--unity-color-surface-overlay` |
 | `--gls-color-border-default` | `--unity-color-border-default` for control edges, `--unity-color-border-subtle` for dividers and card outlines, `--unity-color-border-disabled` for disabled controls |
 | `--gls-color-border-primary` | `--unity-color-border-selection` |
+| `--gls-color-border-error`, `-success`, `-warning` | `--unity-color-border-error`, `-success`, `-warning` |
+| `--gls-color-ring-focus` | `--unity-color-border-focus` |
 | `--gls-color-brand-blue`, `-brand-yellow` | `--unity-color-gls-blue`, `--unity-color-gls-yellow` |
