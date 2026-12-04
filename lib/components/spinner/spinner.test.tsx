@@ -43,9 +43,6 @@ describe('Spinner', () => {
     rerender(<Spinner color="muted" testId="spinner" />);
     expect(element).toHaveClass(styles['spinner--muted']);
 
-    rerender(<Spinner color="light" testId="spinner" />);
-    expect(element).toHaveClass(styles['spinner--light']);
-
     rerender(<Spinner color="inverted" testId="spinner" />);
     expect(element).toHaveClass(styles['spinner--inverted']);
   });

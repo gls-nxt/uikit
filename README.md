@@ -55,6 +55,8 @@ Install the package using the following command:
 pnpm add @gls-nxt/uikit
 ```
 
+To upgrade from 6.x or 7.0.0, follow [UPGRADING.md](UPGRADING.md). It ships in the package, at `node_modules/@gls-nxt/uikit/UPGRADING.md`.
+
 #### Generating Icons
 
 To add a new icon, follow these steps:

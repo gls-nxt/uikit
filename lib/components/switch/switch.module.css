@@ -31,9 +31,7 @@
     &:focus-visible {
       outline-width: 2px;
       outline-offset: 2px;
-      box-shadow:
-        0 0 0 1.5px var(--unity-color-border-subtle),
-        0 0 0 3.5px var(--unity-color-border-focus);
+      box-shadow: var(--uikit-ring-focus);
     }
 
     /* The checked track has no border; keep the focus ring when focused */
@@ -61,7 +59,7 @@
     background-color: var(--unity-color-surface-on-action);
     border-radius: var(--unity-radius-full);
     box-shadow:
-      0px 2.65px 0.88px 0px var(--unity-color-effects-shadow-5),
+      0px 2.65px 0.88px 0px var(--unity-color-shadow-5),
       0px 2.65px 7.06px 0px var(--unity-color-black-alpha-16);
     transform: translateX(0);
     transition: transform 100ms;

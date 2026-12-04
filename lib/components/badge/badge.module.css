@@ -13,9 +13,7 @@
 
   .badge:focus-visible {
     outline: 2px solid transparent; /* shows in forced colors mode, which drops box-shadow */
-    box-shadow:
-      0 0 0 1.5px var(--unity-color-border-subtle),
-      0 0 0 3.5px var(--unity-color-border-focus);
+    box-shadow: var(--uikit-ring-focus);
   }
 
   .badge--blue {

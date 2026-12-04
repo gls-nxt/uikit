@@ -22,18 +22,14 @@
   }
 
   .tabs-trigger:focus-visible {
-    outline: 2px solid transparent; /* shows in forced colors mode, which drops box-shadow */
-    box-shadow:
+    --focus-ring:
       0 0 0 1.5px var(--unity-color-surface-track-selected),
       0 0 0 3.5px var(--unity-color-border-focus);
+    outline: 2px solid transparent; /* shows in forced colors mode, which drops box-shadow */
+    box-shadow: var(--focus-ring);
   }
   .tabs-trigger[data-state="active"]:focus-visible {
-    box-shadow:
-      0 1px 2px var(--unity-color-effects-shadow-2),
-      0 4px 4px var(--unity-color-effects-shadow-2),
-      0 10px 6px var(--unity-color-effects-shadow-1),
-      0 0 0 1.5px var(--unity-color-surface-track-selected),
-      0 0 0 3.5px var(--unity-color-border-focus);
+    box-shadow: var(--uikit-shadow-xs), var(--focus-ring);
   }
 
   .tabs-trigger:hover {
@@ -50,10 +46,7 @@
   .tabs-trigger[data-state="active"] {
     color: var(--unity-color-text-default);
     background-color: var(--unity-color-surface-track-selected);
-    box-shadow:
-      0 1px 2px var(--unity-color-effects-shadow-2),
-      0 4px 4px var(--unity-color-effects-shadow-2),
-      0 10px 6px var(--unity-color-effects-shadow-1);
+    box-shadow: var(--uikit-shadow-xs);
   }
 
   .tabs-trigger[data-disabled] {

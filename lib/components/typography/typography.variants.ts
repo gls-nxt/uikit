@@ -35,7 +35,6 @@ const typographyVariants = cva(styles.typography, {
       foreground: styles['typography--color-foreground'],
       inverted: styles['typography--color-inverted'],
       label: styles['typography--color-label'],
-      light: styles['typography--color-light'],
       muted: styles['typography--color-muted'],
       primary: styles['typography--color-primary'],
       'primary-hover': styles['typography--color-primary-hover'],

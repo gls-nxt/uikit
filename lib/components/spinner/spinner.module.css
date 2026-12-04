@@ -60,9 +60,6 @@
   .spinner--muted {
     color: var(--unity-color-icon-disabled);
   }
-  .spinner--light {
-    color: var(--unity-color-icon-subtle);
-  }
   .spinner--inverted {
     color: var(--unity-color-icon-on-action);
   }

@@ -1,6 +1,6 @@
 import getContrastRatio from 'get-contrast-ratio';
 import type React from 'react';
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import styles from './ColorPalette.module.css';
 import { useTokenRefresh } from './useTokenRefresh';
 
@@ -106,37 +106,19 @@ function resolveToHex(value: string): string | null {
 
 type ResolvedMap = Map<string, string>;
 
-function mapsEqual(a: ResolvedMap, b: ResolvedMap): boolean {
-  if (a.size !== b.size) {
-    return false;
-  }
-  for (const [k, v] of a) {
-    if (b.get(k) !== v) {
-      return false;
-    }
-  }
-  return true;
-}
-
 function useResolvedColors(groups: ColorGroup[]): ResolvedMap {
-  const [resolved, setResolved] = useState<ResolvedMap>(new Map());
-  const refresh = useTokenRefresh();
-
-  // biome-ignore lint/correctness/useExhaustiveDependencies: refresh re-reads the CSS values after a theme or viewport change
-  useEffect(() => {
-    const map = new Map<string, string>();
-    for (const group of groups) {
-      for (const color of group.colors) {
-        const hex = resolveToHex(color.value);
-        if (hex) {
-          map.set(color.value, hex);
-        }
+  // Renders again after a theme or viewport change, so the colours are read again.
+  useTokenRefresh();
+  const map: ResolvedMap = new Map();
+  for (const group of groups) {
+    for (const color of group.colors) {
+      const hex = resolveToHex(color.value);
+      if (hex) {
+        map.set(color.value, hex);
       }
     }
-    setResolved((prev) => (mapsEqual(prev, map) ? prev : map));
-  }, [groups, refresh]);
-
-  return resolved;
+  }
+  return map;
 }
 
 type ContrastPair = { name: string; hex: string; ratio: number };

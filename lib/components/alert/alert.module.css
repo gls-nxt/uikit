@@ -4,13 +4,10 @@
     display: flex;
     align-items: flex-start;
     width: 100%;
-    max-width: calc(var(--gls-max-width) - var(--unity-spacing-6) * 2);
+    max-width: calc(var(--unity-breakpoints-xl) - var(--unity-spacing-6) * 2);
     padding: var(--unity-spacing-4);
     border-radius: var(--unity-radius-lg);
-    box-shadow:
-      0 4px 9px var(--unity-color-effects-shadow-4),
-      0 16px 16px var(--unity-color-effects-shadow-2),
-      0 35px 21px var(--unity-color-effects-shadow-2);
+    box-shadow: var(--uikit-shadow-md);
   }
 
   .alert--no-shadow {
@@ -19,17 +16,17 @@
 
   .alert--info {
     background-color: var(--unity-color-surface-brand-subtle);
-    border: 1px solid var(--unity-color-border-info);
+    border: var(--unity-border-width-sm) solid var(--unity-color-border-info);
   }
 
   .alert--warning {
     background-color: var(--unity-color-surface-warning-subtle);
-    border: 1px solid var(--unity-color-border-warning);
+    border: var(--unity-border-width-sm) solid var(--unity-color-border-warning);
   }
 
   .alert--error {
     background-color: var(--unity-color-surface-error-subtle);
-    border: 1px solid var(--unity-color-border-error);
+    border: var(--unity-border-width-sm) solid var(--unity-color-border-error);
   }
 
   .alert--floating {

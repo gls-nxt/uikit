@@ -1,21 +1,19 @@
 import type React from 'react';
-import { useEffect, useState } from 'react';
 import styles from './TokenTable.module.css';
 import { useTokenRefresh } from './useTokenRefresh';
 
-type Preview =
-  | 'border-width'
-  | 'font-family'
-  | 'font-size'
-  | 'font-weight'
-  | 'letter-spacing'
-  | 'line-height'
-  | 'none'
-  | 'radius'
-  | 'shadow'
-  | 'size'
-  | 'spacing'
-  | 'text-style';
+// Previews that set a single CSS property to the token.
+const PROPERTY = {
+  'border-width': 'borderTopWidth',
+  'font-family': 'fontFamily',
+  'font-size': 'fontSize',
+  'font-weight': 'fontWeight',
+  'letter-spacing': 'letterSpacing',
+  'line-height': 'lineHeight',
+  radius: 'borderRadius',
+} as const;
+
+type Preview = keyof typeof PROPERTY | 'none' | 'shadow' | 'size' | 'spacing' | 'text-style';
 
 type TokenTableProps = {
   /** CSS custom property names, or text style prefixes such as `--unity-body-3` for `text-style`. */
@@ -25,35 +23,23 @@ type TokenTableProps = {
 
 function previewStyle(preview: Preview, token: string): React.CSSProperties {
   const v = `var(${token})`;
-  switch (preview) {
-    case 'border-width':
-      return { borderTopWidth: v };
-    case 'font-family':
-      return { fontFamily: v };
-    case 'font-size':
-      return { fontSize: v };
-    case 'font-weight':
-      return { fontWeight: v };
-    case 'letter-spacing':
-      return { letterSpacing: v };
-    case 'line-height':
-      return { lineHeight: v };
-    case 'radius':
-      return { borderRadius: v };
-    case 'shadow':
-      return { boxShadow: `0 4px 12px ${v}` };
-    case 'size':
-    case 'spacing':
-      return { height: v, width: v };
-    case 'text-style':
-      return {
-        fontSize: `var(${token}-font-size)`,
-        letterSpacing: `var(${token}-letter-spacing, normal)`,
-        lineHeight: `var(${token}-line-height)`,
-      };
-    default:
-      return {};
+  if (preview in PROPERTY) {
+    return { [PROPERTY[preview as keyof typeof PROPERTY]]: v };
   }
+  if (preview === 'shadow') {
+    return { boxShadow: `0 4px 12px ${v}` };
+  }
+  if (preview === 'size' || preview === 'spacing') {
+    return { height: v, width: v };
+  }
+  if (preview === 'text-style') {
+    return {
+      fontSize: `var(${token}-font-size)`,
+      letterSpacing: `var(${token}-letter-spacing, normal)`,
+      lineHeight: `var(${token}-line-height)`,
+    };
+  }
+  return {};
 }
 
 function resolve(token: string, preview: Preview): string {
@@ -77,13 +63,8 @@ const TEXT_PREVIEWS = new Set<Preview>([
 ]);
 
 export function TokenTable({ tokens, preview = 'none' }: TokenTableProps) {
-  const [values, setValues] = useState<Record<string, string>>({});
-  const refresh = useTokenRefresh();
-
-  // biome-ignore lint/correctness/useExhaustiveDependencies: refresh re-reads the CSS values after a theme or viewport change
-  useEffect(() => {
-    setValues(Object.fromEntries(tokens.map((t) => [t, resolve(t, preview)])));
-  }, [tokens, preview, refresh]);
+  // Renders again after a theme or viewport change, so resolve() reads the new values.
+  useTokenRefresh();
 
   return (
     <table className={`${styles.table} sb-unstyled`}>
@@ -101,7 +82,7 @@ export function TokenTable({ tokens, preview = 'none' }: TokenTableProps) {
               <code>{token}</code>
             </td>
             <td>
-              <code>{values[token] ?? ''}</code>
+              <code>{resolve(token, preview)}</code>
             </td>
             {preview !== 'none' && (
               <td>

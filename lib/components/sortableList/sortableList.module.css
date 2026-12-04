@@ -10,7 +10,7 @@
   }
 
   .sortableList--divided .sortableListItem:not(:last-child) {
-    border-bottom: 1px solid var(--unity-color-border-subtle);
+    border-bottom: var(--unity-border-width-sm) solid var(--unity-color-border-subtle);
   }
 
   .sortableListItem {
@@ -30,10 +30,7 @@
     /* Hide the divider border while lifted. */
     border-bottom-color: transparent;
     border-radius: var(--unity-radius-lg);
-    box-shadow:
-      0 4px 9px var(--unity-color-effects-shadow-4),
-      0 16px 16px var(--unity-color-effects-shadow-2),
-      0 35px 21px var(--unity-color-effects-shadow-2);
+    box-shadow: var(--uikit-shadow-md);
   }
 
   .sortableListContent {
@@ -63,9 +60,7 @@
 
   .sortableListHandle:focus-visible {
     outline: 2px solid transparent; /* shows in forced colors mode, which drops box-shadow */
-    box-shadow:
-      0 0 0 1.5px var(--unity-color-border-subtle),
-      0 0 0 3.5px var(--unity-color-border-focus);
+    box-shadow: var(--uikit-ring-focus);
   }
 
   .sortableListHandle:active {

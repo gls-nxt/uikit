@@ -4,7 +4,7 @@
     flex-direction: column;
     gap: var(--unity-spacing-3);
     width: 100%;
-    max-width: calc(var(--gls-max-width) - var(--unity-spacing-6) * 2);
+    max-width: calc(var(--unity-breakpoints-xl) - var(--unity-spacing-6) * 2);
   }
 
   .alerterFixed {

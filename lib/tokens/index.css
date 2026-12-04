@@ -22,4 +22,5 @@
 @layer reset, uikit, web, highest;
 
 @import "@gls-nxt/design-tokens/tokens.css";
+@import "./effects.css";
 @import "./sizes.module.css";

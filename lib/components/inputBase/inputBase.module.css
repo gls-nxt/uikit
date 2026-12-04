@@ -15,7 +15,7 @@
     background-color: var(--unity-color-surface-tertiary);
     border: none;
     border-radius: var(--unity-radius-lg);
-    box-shadow: 0 0 0 1px var(--unity-color-border-default);
+    box-shadow: var(--uikit-ring-default);
     isolation: isolate;
     transition:
       border-color 0.2s ease-in-out,
@@ -51,23 +51,22 @@
 
   .input:focus {
     outline-width: 2px;
-    box-shadow:
-      0 0 0 1.5px var(--unity-color-border-subtle),
-      0 0 0 3.5px var(--unity-color-border-focus);
+    box-shadow: var(--uikit-ring-focus);
   }
 
-  [aria-invalid="true"],
-  [aria-invalid="true"]:focus {
-    box-shadow:
-      0 0 0 1px var(--unity-color-border-default),
-      0 0 0 1.5px var(--unity-color-border-subtle),
-      0 0 0 3.5px var(--unity-color-border-error);
+  .input[aria-invalid="true"] {
+    box-shadow: var(--uikit-ring-default), var(--uikit-ring-error);
+  }
+
+  /* Show the focus ring in the error state too (WCAG 2.4.7), as the textarea does. */
+  .input[aria-invalid="true"]:focus {
+    box-shadow: var(--uikit-ring-focus);
   }
 
   .input:disabled {
     color: var(--unity-color-text-disabled);
     cursor: not-allowed;
     background-color: var(--unity-color-surface-tertiary-disabled);
-    box-shadow: 0 0 0 1px var(--unity-color-border-subtle);
+    box-shadow: var(--uikit-ring-disabled);
   }
 }
