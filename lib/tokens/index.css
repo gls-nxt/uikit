@@ -24,6 +24,7 @@
 @import "@gls-nxt/design-tokens/tokens.css";
 @import "./blur.module.css";
 @import "./border.module.css";
+@import "./effects.css";
 @import "./borderRadius.module.css";
 @import "./fontFamily.module.css";
 @import "./fontSize.module.css";

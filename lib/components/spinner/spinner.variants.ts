@@ -11,7 +11,6 @@ export const spinnerVariants = cva(styles.spinner, {
     color: {
       inherit: null,
       inverted: styles['spinner--inverted'],
-      light: styles['spinner--light'],
       muted: styles['spinner--muted'],
       primary: styles['spinner--primary'],
       success: styles['spinner--success'],

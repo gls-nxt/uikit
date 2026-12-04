@@ -1,7 +1,8 @@
 import getContrastRatio from 'get-contrast-ratio';
 import type React from 'react';
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import styles from './ColorPalette.module.css';
+import { useTokenRefresh } from './useTokenRefresh';
 
 type ColorToken = {
   name: string;
@@ -19,14 +20,16 @@ type ColorPaletteProps = {
   tokenPrefix?: string;
 };
 
-const DEFAULT_TOKEN_PREFIX = '--gls-color-';
+const DEFAULT_TOKEN_PREFIX = '--unity-color-';
 
 function deriveLabel(tokens: string[], prefix: string): string {
   const first = tokens[0] ?? '';
   const varName = first.startsWith('--') ? first : `--${first}`;
   const stripped = varName.startsWith(prefix) ? varName.slice(prefix.length) : varName.slice(2);
-  const segment = stripped.split('-')[0];
-  return segment.charAt(0).toUpperCase() + segment.slice(1);
+  const [segment, variant] = stripped.split('-');
+  // Keep the dark ramp distinct, e.g. blue-dark-100 is "Blue dark", not "Blue".
+  const name = variant === 'dark' ? `${segment} dark` : segment;
+  return name.charAt(0).toUpperCase() + name.slice(1);
 }
 
 function normalizeGroups(groups: string[][], prefix: string): ColorGroup[] {
@@ -103,35 +106,19 @@ function resolveToHex(value: string): string | null {
 
 type ResolvedMap = Map<string, string>;
 
-function mapsEqual(a: ResolvedMap, b: ResolvedMap): boolean {
-  if (a.size !== b.size) {
-    return false;
-  }
-  for (const [k, v] of a) {
-    if (b.get(k) !== v) {
-      return false;
-    }
-  }
-  return true;
-}
-
 function useResolvedColors(groups: ColorGroup[]): ResolvedMap {
-  const [resolved, setResolved] = useState<ResolvedMap>(new Map());
-
-  useEffect(() => {
-    const map = new Map<string, string>();
-    for (const group of groups) {
-      for (const color of group.colors) {
-        const hex = resolveToHex(color.value);
-        if (hex) {
-          map.set(color.value, hex);
-        }
+  // Renders again after a theme or viewport change, so the colours are read again.
+  useTokenRefresh();
+  const map: ResolvedMap = new Map();
+  for (const group of groups) {
+    for (const color of group.colors) {
+      const hex = resolveToHex(color.value);
+      if (hex) {
+        map.set(color.value, hex);
       }
     }
-    setResolved((prev) => (mapsEqual(prev, map) ? prev : map));
-  }, [groups]);
-
-  return resolved;
+  }
+  return map;
 }
 
 type ContrastPair = { name: string; hex: string; ratio: number };
@@ -142,15 +129,15 @@ function getPassingColors(
   resolvedMap: ResolvedMap,
 ): ContrastPair[] {
   const candidates: { name: string; hex: string }[] = [
-    { hex: '#ffffff', name: 'white' },
-    { hex: '#191919', name: 'black' },
+    { hex: resolveToHex('var(--unity-color-base-white)') ?? '', name: 'white' },
+    { hex: resolveToHex('var(--unity-color-base-black)') ?? '', name: 'black' },
     ...groupColors
       .filter((c) => {
         const h = resolvedMap.get(c.value);
         return h && h !== bgHex;
       })
       .map((c) => ({ hex: resolvedMap.get(c.value) as string, name: c.name })),
-  ];
+  ].filter((c) => c.hex);
 
   return candidates
     .map((c) => ({ ...c, ratio: getContrastRatio(c.hex, bgHex) }))
@@ -210,7 +197,7 @@ function StripItem({
 }
 
 function getShadeKey(name: string): string {
-  const match = name.match(/(-?\d+)$/);
+  const match = name.match(/(\d+)$/);
   return match ? match[1] : name;
 }
 
@@ -263,6 +250,10 @@ export function ColorPalette({
         shadeKeys.push(key);
       }
     }
+  }
+  // A shade that only one ramp has (e.g. gray-dark-850) lands at the end, so put the rows in shade order.
+  if (shadeKeys.every((key) => /^\d+$/.test(key))) {
+    shadeKeys.sort((a, b) => Number(a) - Number(b));
   }
 
   // Map each group's colors by shade key

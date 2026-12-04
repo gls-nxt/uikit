@@ -3,10 +3,10 @@
     min-width: 10rem;
     overflow-x: hidden;
     overflow-y: auto;
-    background-color: var(--gls-color-surface-card);
-    border: 1px solid var(--gls-color-border-default);
-    border-radius: var(--gls-border-radius-md);
-    box-shadow: var(--gls-shadow-xs);
+    background-color: var(--unity-color-surface-base-4);
+    border: var(--unity-border-width-sm) solid var(--unity-color-border-subtle);
+    border-radius: var(--unity-radius-md);
+    box-shadow: var(--uikit-shadow-xs);
     animation: menuIn 0.12s ease-out;
 
     /* menuIn wipes the menu open with clip-path; fade instead. A name distinct from
