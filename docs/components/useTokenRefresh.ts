@@ -1,22 +1,26 @@
-import { useEffect, useState } from 'react';
+import { useSyncExternalStore } from 'react';
 
-/** Changes whenever the resolved token values can change: OS colour scheme, or `data-theme` / `data-viewport` on the root. */
-export function useTokenRefresh(): number {
-  const [version, setVersion] = useState(0);
+const darkScheme = () => window.matchMedia('(prefers-color-scheme: dark)');
 
-  useEffect(() => {
-    const bump = () => setVersion((v) => v + 1);
-    const scheme = window.matchMedia('(prefers-color-scheme: dark)');
-    scheme.addEventListener('change', bump);
-    const observer = new MutationObserver(bump);
-    observer.observe(document.documentElement, {
-      attributeFilter: ['data-theme', 'data-viewport'],
-    });
-    return () => {
-      scheme.removeEventListener('change', bump);
-      observer.disconnect();
-    };
-  }, []);
+function subscribe(onChange: () => void) {
+  const scheme = darkScheme();
+  scheme.addEventListener('change', onChange);
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, {
+    attributeFilter: ['data-theme', 'data-viewport'],
+  });
+  return () => {
+    scheme.removeEventListener('change', onChange);
+    observer.disconnect();
+  };
+}
 
-  return version;
+function getSnapshot() {
+  const { theme = '', viewport = '' } = document.documentElement.dataset;
+  return `${darkScheme().matches}|${theme}|${viewport}`;
+}
+
+/** Renders the caller again when the resolved token values can change: OS colour scheme, or `data-theme` / `data-viewport` on the root. */
+export function useTokenRefresh(): void {
+  useSyncExternalStore(subscribe, getSnapshot);
 }
