@@ -40,7 +40,7 @@ export const LabeledDetail = ({
         ) : null}
       </div>
       <dl className={styles.details}>
-        <Typography as="dt" color="light" size={4} variant="label">
+        <Typography as="dt" color="muted" size={4} variant="label">
           {label}
         </Typography>
         <Typography as="dd" fontWeight="medium" size={2} variant="label">

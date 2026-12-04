@@ -37,7 +37,6 @@ const meta = {
         'label',
         'foreground',
         'inverted',
-        'light',
         'muted',
         'primary',
         'primary-hover',

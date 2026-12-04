@@ -54,7 +54,7 @@ export const Sizes: Story = {
 
 export const Colors: Story = {
   render: function Render(args) {
-    const colors = ['primary', 'success', 'warning', 'muted', 'light', 'inverted'] as const;
+    const colors = ['primary', 'success', 'warning', 'muted', 'inverted'] as const;
 
     return (
       <div

@@ -111,9 +111,6 @@
   .typography--color-inverted {
     color: var(--unity-color-text-inverse);
   }
-  .typography--color-light {
-    color: var(--unity-color-text-subtle);
-  }
   .typography--color-muted {
     color: var(--unity-color-text-subtle);
   }
