@@ -4,7 +4,7 @@
     overflow: hidden;
     color: var(--unity-color-text-default);
     background-color: var(--unity-color-surface-base-3);
-    border: 1px solid var(--unity-color-border-subtle);
+    border: var(--unity-border-width-sm) solid var(--unity-color-border-subtle);
     transition: box-shadow 0.2s ease;
   }
 

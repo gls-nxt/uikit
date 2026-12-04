@@ -18,7 +18,7 @@
   }
 
   .starRating:focus-within {
-    outline: 2px solid var(--unity-color-border-focus);
+    outline: var(--unity-border-width-md) solid var(--unity-color-border-focus);
     outline-offset: 2px;
   }
 
@@ -58,7 +58,7 @@
   }
 
   .star:focus-within .iconWrapper {
-    outline: 2px solid var(--unity-color-border-focus);
+    outline: var(--unity-border-width-md) solid var(--unity-color-border-focus);
     outline-offset: 2px;
   }
 

@@ -50,7 +50,7 @@
   .button--tertiary {
     color: var(--unity-color-text-default);
     background-color: var(--unity-color-surface-tertiary);
-    border: 1px solid var(--unity-color-border-default);
+    border: var(--unity-border-width-sm) solid var(--unity-color-border-default);
   }
   .button--tertiary:hover {
     background-color: var(--unity-color-surface-tertiary-hover);
@@ -137,29 +137,29 @@
   .buttonIcon--lg {
     &,
     svg {
-      width: 20px;
-      height: 20px;
+      width: var(--unity-icon-size-20);
+      height: var(--unity-icon-size-20);
     }
   }
   .buttonIcon--md {
     &,
     svg {
-      width: 18px;
-      height: 18px;
+      width: var(--unity-icon-size-18);
+      height: var(--unity-icon-size-18);
     }
   }
   .buttonIcon--sm {
     &,
     svg {
-      width: 16px;
-      height: 16px;
+      width: var(--unity-icon-size-16);
+      height: var(--unity-icon-size-16);
     }
   }
   .buttonIcon--xs {
     &,
     svg {
-      width: 14px;
-      height: 14px;
+      width: var(--unity-icon-size-14);
+      height: var(--unity-icon-size-14);
     }
   }
 }

@@ -46,7 +46,7 @@
       height: 0.8rem;
       content: "";
       background-color: var(--unity-color-surface-selection);
-      border: 1px solid var(--unity-color-border-selection);
+      border: var(--unity-border-width-sm) solid var(--unity-color-border-selection);
       border-radius: var(--unity-radius-full);
     }
   }

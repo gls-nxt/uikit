@@ -62,7 +62,7 @@
   }
 
   .popover-arrow {
-    --arrow-padding: 8px;
+    --arrow-padding: var(--unity-spacing-2);
     --arrow-offset: -10px;
     position: absolute;
     color: var(--unity-color-surface-inverse);

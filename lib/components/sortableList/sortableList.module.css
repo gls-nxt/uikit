@@ -10,7 +10,7 @@
   }
 
   .sortableList--divided .sortableListItem:not(:last-child) {
-    border-bottom: 1px solid var(--unity-color-border-subtle);
+    border-bottom: var(--unity-border-width-sm) solid var(--unity-color-border-subtle);
   }
 
   .sortableListItem {

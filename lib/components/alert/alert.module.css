@@ -16,17 +16,17 @@
 
   .alert--info {
     background-color: var(--unity-color-surface-brand-subtle);
-    border: 1px solid var(--unity-color-border-info);
+    border: var(--unity-border-width-sm) solid var(--unity-color-border-info);
   }
 
   .alert--warning {
     background-color: var(--unity-color-surface-warning-subtle);
-    border: 1px solid var(--unity-color-border-warning);
+    border: var(--unity-border-width-sm) solid var(--unity-color-border-warning);
   }
 
   .alert--error {
     background-color: var(--unity-color-surface-error-subtle);
-    border: 1px solid var(--unity-color-border-error);
+    border: var(--unity-border-width-sm) solid var(--unity-color-border-error);
   }
 
   .alert--floating {

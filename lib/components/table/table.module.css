@@ -2,7 +2,7 @@
   .container {
     width: 100%;
     overflow-x: auto;
-    border: 1px solid var(--unity-color-border-subtle);
+    border: var(--unity-border-width-sm) solid var(--unity-color-border-subtle);
     border-radius: var(--unity-radius-lg);
   }
 
@@ -52,7 +52,7 @@
     letter-spacing: var(--unity-font-letter-spacing-3);
     white-space: nowrap;
     background-color: var(--unity-color-surface-base-3);
-    border-bottom: 1px solid var(--unity-color-border-subtle);
+    border-bottom: var(--unity-border-width-sm) solid var(--unity-color-border-subtle);
   }
 
   .sortableHeader {
@@ -102,7 +102,7 @@
   .row {
     align-items: center;
     background-color: var(--unity-color-surface-base-2);
-    border-top: 1px solid var(--unity-color-border-subtle);
+    border-top: var(--unity-border-width-sm) solid var(--unity-color-border-subtle);
   }
 
   .row:first-child {

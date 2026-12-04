@@ -16,7 +16,7 @@
     overflow: visible;
     color: var(--unity-color-text-default);
     background-color: var(--unity-color-surface-base-2);
-    border: 1px solid var(--unity-color-border-subtle);
+    border: var(--unity-border-width-sm) solid var(--unity-color-border-subtle);
     border-radius: var(--unity-radius-xl) var(--unity-radius-xl) 0 0;
     box-shadow: var(--uikit-shadow-md);
     /* Closed state that the exit transition runs to. Entry uses the keyframes on [open]. */

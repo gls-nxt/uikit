@@ -19,7 +19,7 @@
     justify-content: center;
     width: 50px;
     height: 50px;
-    border: 1px solid var(--unity-color-border-subtle);
+    border: var(--unity-border-width-sm) solid var(--unity-color-border-subtle);
     border-radius: var(--unity-radius-md);
   }
 }

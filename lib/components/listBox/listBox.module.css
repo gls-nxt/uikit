@@ -1,7 +1,7 @@
 @layer uikit {
   .wrapper {
     overflow: hidden;
-    border: 1px solid var(--unity-color-border-subtle);
+    border: var(--unity-border-width-sm) solid var(--unity-color-border-subtle);
     border-radius: var(--unity-radius-md);
     box-shadow: var(--uikit-shadow-xs);
   }
