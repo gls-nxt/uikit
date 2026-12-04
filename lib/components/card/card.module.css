@@ -11,9 +11,9 @@
   /* Raised variant (with shadow) */
   .card--raised {
     box-shadow:
-      0 9px 9px var(--unity-color-effects-shadow-3),
-      0 2px 5px var(--unity-color-effects-shadow-2),
-      0 20px 12px var(--unity-color-effects-shadow-1);
+      0 9px 9px var(--unity-color-shadow-3),
+      0 2px 5px var(--unity-color-shadow-2),
+      0 20px 12px var(--unity-color-shadow-1);
   }
 
   /* Size variants for border-radius */
