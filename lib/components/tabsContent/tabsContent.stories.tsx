@@ -1,6 +1,7 @@
 import TabsRoot from '@components/TabsRoot';
 import { TabsList } from '@components/tabsList';
 import { TabsTrigger } from '@components/tabsTrigger';
+import Typography from '@components/typography';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { TabsContent } from './tabsContent';
@@ -81,17 +82,23 @@ export const WithRichContent: Story = {
       </TabsList>
       <TabsContent {...args} value="segment01">
         <div>
-          <h3>Overview</h3>
-          <p>
+          <Typography size={3} variant="heading">
+            Overview
+          </Typography>
+          <Typography as="p" size={3}>
             TabsContent can render arbitrary React children, not just plain text. Use it to host
             forms, tables, or any panel-level layout.
-          </p>
+          </Typography>
         </div>
       </TabsContent>
       <TabsContent value="segment02">
         <div>
-          <h3>Details</h3>
-          <p>The second panel becomes visible when the matching trigger is activated.</p>
+          <Typography size={3} variant="heading">
+            Details
+          </Typography>
+          <Typography as="p" size={3}>
+            The second panel becomes visible when the matching trigger is activated.
+          </Typography>
         </div>
       </TabsContent>
     </TabsRoot>

@@ -1,3 +1,4 @@
+import Typography from '@components/typography';
 import { DotIcon, HeartIcon } from '@icons';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
@@ -115,7 +116,9 @@ export const Sizes: Story = {
         }}
       >
         {sizes.map((size) => (
-          <span key={size}>{size}</span>
+          <Typography color="muted" key={size} size={4}>
+            {size}
+          </Typography>
         ))}
         {sizes.map((size) => (
           <Badge key={size} {...args} size={size}>

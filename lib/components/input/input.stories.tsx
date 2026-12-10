@@ -1,11 +1,12 @@
 import { InfoIcon, SearchIcon, XIcon } from '@icons';
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import type { ButtonHTMLAttributes, ComponentProps } from 'react';
+import type { ComponentProps } from 'react';
 import { useId } from 'react';
 import { action } from 'storybook/actions';
 
 import { Button } from '../button';
+import { IconButton } from '../iconButton';
 import { Popover } from '../popover';
 
 import { Input } from './input';
@@ -145,26 +146,6 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 type InputStoryArgs = Partial<ComponentProps<typeof Input>>;
 
-const IconButton = ({
-  children,
-  ...props
-}: { children: React.ReactNode } & ButtonHTMLAttributes<HTMLButtonElement>) => (
-  <button
-    style={{
-      alignItems: 'center',
-      background: 'none',
-      border: 'none',
-      cursor: 'pointer',
-      display: 'flex',
-      padding: 0,
-    }}
-    type="button"
-    {...props}
-  >
-    {children}
-  </button>
-);
-
 function InputStory({
   className,
   error = false,
@@ -279,9 +260,13 @@ export const WithPopover: Story = {
         <Popover
           side="right"
           trigger={
-            <IconButton aria-label="More info">
-              <InfoIcon size="sm" />
-            </IconButton>
+            <IconButton
+              color="ghost"
+              icon={<InfoIcon aria-hidden="true" size="sm" />}
+              label="More info"
+              size="xs"
+              type="button"
+            />
           }
         >
           This popover stays open when clicked
@@ -314,9 +299,14 @@ export const WithClearButton: Story = {
     label: 'Clearable Input',
     slots: {
       suffix: (
-        <IconButton aria-label="Clear icon">
-          <XIcon size="sm" />
-        </IconButton>
+        <IconButton
+          color="ghost"
+          icon={<XIcon aria-hidden="true" size="sm" />}
+          label="Clear"
+          onClick={action('clear-click')}
+          size="xs"
+          type="button"
+        />
       ),
     },
   },

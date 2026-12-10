@@ -3,6 +3,7 @@ import { VisuallyHidden } from '@radix-ui/react-visually-hidden';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 
+import { Button } from '../button';
 import { MenuGroup } from '../menuGroup';
 
 import { MenuHeading, type MenuHeadingProps } from './menuHeading';
@@ -72,7 +73,7 @@ const MenuWrapper: React.FC<{ children: React.ReactNode; size: MenuHeadingProps[
       <RadixMenu.Root modal={false} open>
         <RadixMenu.Trigger asChild>
           <VisuallyHidden>
-            <button type="button">test</button>
+            <Button>test</Button>
           </VisuallyHidden>
         </RadixMenu.Trigger>
         <RadixMenu.Portal container={container}>
