@@ -2,6 +2,8 @@ import * as RadixMenu from '@radix-ui/react-dropdown-menu';
 import { VisuallyHidden } from '@radix-ui/react-visually-hidden';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
+import { Button } from '../button';
+
 import { MenuItem, type MenuItemProps } from './menuItem';
 
 const meta = {
@@ -102,7 +104,7 @@ const MenuWrapper: React.FC<{ children: React.ReactNode }> = ({ children }) => (
     <RadixMenu.Root modal={false} open>
       <RadixMenu.Trigger asChild>
         <VisuallyHidden>
-          <button type="button">test</button>
+          <Button>test</Button>
         </VisuallyHidden>
       </RadixMenu.Trigger>
       <RadixMenu.Content>{children}</RadixMenu.Content>

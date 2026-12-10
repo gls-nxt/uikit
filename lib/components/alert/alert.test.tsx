@@ -41,6 +41,20 @@ describe('Alert Component', () => {
     expect(screen.getByText('Slot message')).toBeInTheDocument();
   });
 
+  it('colours the title by variant unless a color is passed', () => {
+    render(
+      <Alert.Root>
+        <Alert.Content>
+          <Alert.Title>Variant title</Alert.Title>
+          <Alert.Title color="muted">Muted title</Alert.Title>
+        </Alert.Content>
+      </Alert.Root>,
+    );
+
+    expect(screen.getByText('Variant title')).toHaveClass(styles.alertTitle);
+    expect(screen.getByText('Muted title')).not.toHaveClass(styles.alertTitle);
+  });
+
   it('applies correct variant class', () => {
     const { container } = renderAlert({ variant: 'warning' });
     const alertElement = container.firstChild as HTMLElement;
