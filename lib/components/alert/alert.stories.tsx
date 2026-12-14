@@ -2,6 +2,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { ComponentProps } from 'react';
 import { action } from 'storybook/actions';
 
+import { Button } from '../button';
+
 import { Alert } from './alert';
 
 const meta: Meta<typeof Alert> = {
@@ -170,13 +172,9 @@ export const WithAction: Story = {
   args: {
     ...Default.args,
     action: (
-      <button
-        onClick={action('action-click')}
-        style={{ color: 'var(--unity-color-text-error)' }}
-        type="button"
-      >
+      <Button color="tertiary" onClick={action('action-click')} size="sm">
         Retry
-      </button>
+      </Button>
     ),
     message: 'Something went wrong while saving your changes.',
     title: 'Error',

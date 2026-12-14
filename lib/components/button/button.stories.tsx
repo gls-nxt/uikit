@@ -1,17 +1,8 @@
-import { TrashIcon } from '@icons';
+import Typography from '@components/typography';
+import { CircleIcon, TrashIcon } from '@icons';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { action } from 'storybook/actions';
 import { Button } from './button';
-
-// Sample icon component
-const SampleIcon = () => (
-  <svg aria-hidden="true" fill="none" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-    <path
-      d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"
-      fill="currentColor"
-    />
-  </svg>
-);
 
 const meta = {
   args: {
@@ -180,8 +171,8 @@ export const WithIcons: Story = {
   ...Default,
   args: {
     ...Default.args,
-    endIcon: <SampleIcon />,
-    startIcon: <SampleIcon />,
+    endIcon: <CircleIcon />,
+    startIcon: <CircleIcon />,
   },
 };
 
@@ -202,7 +193,9 @@ export const Sizes: Story = {
         }}
       >
         {sizes.map((size) => (
-          <span key={size}>{size}</span>
+          <Typography color="muted" key={size} size={4}>
+            {size}
+          </Typography>
         ))}
         {sizes.map((size) => (
           <Button key={size} {...args} endIcon={<TrashIcon />} size={size} />
@@ -238,7 +231,9 @@ export const Colors: Story = {
         }}
       >
         {colors.map((color) => (
-          <span key={color}>{color}</span>
+          <Typography color="muted" key={color} size={4}>
+            {color}
+          </Typography>
         ))}
         {colors.map((color) => {
           const button = <Button {...args} color={color} key={color} />;
@@ -284,7 +279,7 @@ export const Loading: Story = {
 export const AsLink: Story = {
   render: function Render(args) {
     return (
-      <Button {...args} asChild startIcon={<SampleIcon />}>
+      <Button {...args} asChild startIcon={<CircleIcon />}>
         <a href="/">Go to homepage</a>
       </Button>
     );

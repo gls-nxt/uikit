@@ -1,12 +1,13 @@
 # Upgrade to @gls-nxt/uikit 8.0.0
 
-Instructions for an agent that upgrades an app from `@gls-nxt/uikit` 6.x, 7.0.0 or 7.1.0 to 8.0.0.
+Instructions for an agent that upgrades an app from `@gls-nxt/uikit` 6.x, 7.0.0, 7.1.0 or 7.2.0 to 8.0.0.
 
 - 7.0.0 added the Unity design tokens next to the old ones and broke nothing.
 - 7.1.0 moved every component to the Unity design tokens (`--unity-*`, from `@gls-nxt/design-tokens`). Components follow the system light or dark mode.
+- 7.2.0 changed three styles and broke nothing. See [Visual changes in 7.2.0](#visual-changes-in-720).
 - 8.0.0 removes the old `--gls-*` tokens, apart from `--gls-max-width`. It also aligns the components with Design Library V3 in Figma.
 
-All three start points follow the same steps. An app on 7.1.0 has usually done steps 2 to 6 already: run each check, and move on when it passes.
+All four start points follow the same steps. An app on 7.1.0 or 7.2.0 has usually done steps 2 to 6 already: run each check, and move on when it passes.
 
 Work through the steps in order. Each step ends with its completion check.
 
@@ -112,7 +113,7 @@ Search the app for each pattern below and apply the fix.
 
 ### 9. Verify
 
-Run the app's typecheck, tests and build. Then open the screens that use uikit components in light mode, and in dark mode if the app supports it. Compare them with [Visual changes](#visual-changes) and [Visual changes in 8.0.0](#visual-changes-in-800).
+Run the app's typecheck, tests and build. Then open the screens that use uikit components in light mode, and in dark mode if the app supports it. Compare them with [Visual changes](#visual-changes), [Visual changes in 7.2.0](#visual-changes-in-720) and [Visual changes in 8.0.0](#visual-changes-in-800).
 
 **Done when** the typecheck, tests and build pass, and every visible difference from the start version appears in those two lists.
 
@@ -192,6 +193,14 @@ These came in 7.1.0. An app on 7.1.0 already has them.
 
 - **Typography:** `label` and `muted` look the same. `success-light` looks like `success`, and `error-muted` like `error`.
 - **Icon:** `inverted-hover` looks like `inverted`.
+
+### Visual changes in 7.2.0
+
+An app on 7.2.0 already has them.
+
+- **Button:** text uses the body font. Browsers showed the system font before, for example Arial.
+- **Alert:** the title takes the variant colour: info, warning or error. A `color` prop on `Alert.Title` still wins.
+- **Popover:** the tertiary surface with a 1px subtle border and the default text colour. It used the inverse surface, like Tooltip.
 
 ### Visual changes in 8.0.0
 

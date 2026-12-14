@@ -10,11 +10,12 @@
     padding: var(--unity-spacing-2) var(--unity-spacing-3);
     font-size: var(--unity-label-5-font-size);
     line-height: var(--unity-label-5-line-height);
-    color: var(--unity-color-text-inverse);
+    color: var(--unity-color-text-default);
     text-align: center;
     letter-spacing: var(--unity-font-letter-spacing-2);
     user-select: none;
-    background-color: var(--unity-color-surface-inverse);
+    background-color: var(--unity-color-surface-tertiary);
+    border: var(--unity-border-width-sm) solid var(--unity-color-border-subtle);
     border-radius: var(--unity-radius-md);
 
     transform-origin: var(--radix-popover-content-transform-origin);
@@ -65,7 +66,12 @@
     --arrow-padding: var(--unity-spacing-2);
     --arrow-offset: -10px;
     position: absolute;
-    color: var(--unity-color-surface-inverse);
+    color: var(--unity-color-surface-tertiary);
+
+    path:last-child {
+      stroke: var(--unity-color-border-subtle);
+      stroke-width: var(--unity-border-width-sm);
+    }
   }
 
   /* Arrow positioning */
