@@ -72,6 +72,18 @@
     gap: var(--unity-spacing-1);
   }
 
+  .alert--info .alertTitle {
+    color: var(--unity-color-text-info);
+  }
+
+  .alert--warning .alertTitle {
+    color: var(--unity-color-text-warning);
+  }
+
+  .alert--error .alertTitle {
+    color: var(--unity-color-text-error);
+  }
+
   .alertAction {
     flex-shrink: 0;
     margin-left: var(--unity-spacing-2);

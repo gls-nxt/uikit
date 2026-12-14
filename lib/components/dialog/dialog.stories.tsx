@@ -166,9 +166,9 @@ export const CustomCloseButton: Story = {
             <Dialog.Title id={titleId}>{args.title}</Dialog.Title>
           </Dialog.Header>
           <Dialog.Body>
-            <p>
+            <Typography as="p" size={3}>
               This dialog demonstrates how to use a custom close button within the dialog content.
-            </p>
+            </Typography>
           </Dialog.Body>
           <Dialog.Footer>
             <Dialog.Close asChild>

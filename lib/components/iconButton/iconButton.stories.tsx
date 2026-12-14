@@ -1,25 +1,9 @@
+import Typography from '@components/typography';
+import { ChevronLeftIcon } from '@icons';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import type { SVGProps } from 'react';
 import { action } from 'storybook/actions';
 
 import { IconButton } from './iconButton';
-
-const SampleIcon = (props: SVGProps<SVGSVGElement>) => (
-  <svg
-    aria-hidden="true"
-    fill="none"
-    viewBox="0 0 24 24"
-    xmlns="http://www.w3.org/2000/svg"
-    {...props}
-  >
-    <path
-      clipRule="evenodd"
-      d="M15.707 5.293a1 1 0 0 1 0 1.414L10.414 12l5.293 5.293a1 1 0 0 1-1.414 1.414l-6-6a1 1 0 0 1 0-1.414l6-6a1 1 0 0 1 1.414 0Z"
-      fill="currentColor"
-      fillRule="evenodd"
-    />
-  </svg>
-);
 
 const meta = {
   args: {
@@ -146,13 +130,13 @@ type Story = StoryObj<typeof IconButton>;
 
 export const Default: Story = {
   args: {
-    icon: <SampleIcon />,
+    icon: <ChevronLeftIcon />,
   },
 };
 
 export const SquareShape: Story = {
   args: {
-    icon: <SampleIcon />,
+    icon: <ChevronLeftIcon />,
     shape: 'square',
   },
 };
@@ -172,13 +156,15 @@ export const Sizes: Story = {
         }}
       >
         {sizes.map((size) => (
-          <span key={size}>{size}</span>
+          <Typography color="muted" key={size} size={4}>
+            {size}
+          </Typography>
         ))}
         {sizes.map((size) => (
-          <IconButton key={size} {...args} icon={<SampleIcon />} size={size} />
+          <IconButton key={size} {...args} icon={<ChevronLeftIcon />} size={size} />
         ))}
         {sizes.map((size) => (
-          <IconButton key={size} {...args} icon={<SampleIcon />} shape="square" size={size} />
+          <IconButton key={size} {...args} icon={<ChevronLeftIcon />} shape="square" size={size} />
         ))}
       </div>
     );
@@ -200,10 +186,14 @@ export const Colors: Story = {
         }}
       >
         {colors.map((color) => (
-          <span key={color}>{color}</span>
+          <Typography color="muted" key={color} size={4}>
+            {color}
+          </Typography>
         ))}
         {colors.map((color) => {
-          const button = <IconButton {...args} color={color} icon={<SampleIcon />} key={color} />;
+          const button = (
+            <IconButton {...args} color={color} icon={<ChevronLeftIcon />} key={color} />
+          );
 
           return color === 'blurred' ? (
             <div
@@ -221,7 +211,13 @@ export const Colors: Story = {
         })}
         {colors.map((color) => {
           const button = (
-            <IconButton key={color} {...args} color={color} icon={<SampleIcon />} shape="square" />
+            <IconButton
+              key={color}
+              {...args}
+              color={color}
+              icon={<ChevronLeftIcon />}
+              shape="square"
+            />
           );
 
           return color === 'blurred' ? (
@@ -260,7 +256,7 @@ export const Loading: Story = {
 export const AsLink: Story = {
   render: function Render(args) {
     return (
-      <IconButton {...args} asChild icon={<SampleIcon />}>
+      <IconButton {...args} asChild icon={<ChevronLeftIcon />}>
         <a href="https://example.com">Go to example.com</a>
       </IconButton>
     );

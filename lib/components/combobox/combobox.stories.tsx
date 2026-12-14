@@ -1,3 +1,5 @@
+import Typography from '@components/typography';
+import { CheckIcon } from '@icons';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useMemo, useState } from 'react';
 import { action } from 'storybook/actions';
@@ -109,7 +111,7 @@ export const EmptyOptions: Story = {
 export const EmptyListPlaceholder: Story = {
   ...Default,
   args: {
-    emptyListPlaceholder: <div>Nothing here</div>,
+    emptyListPlaceholder: <Typography size={3}>Nothing here</Typography>,
   },
 };
 
@@ -118,7 +120,7 @@ export const Prefix: Story = {
   args: {
     inputProps: {
       slots: {
-        prefix: <div style={{ height: 20, width: 20 }}>✔</div>,
+        prefix: <CheckIcon aria-hidden="true" size="sm" />,
       },
     },
   },

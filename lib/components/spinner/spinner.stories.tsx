@@ -1,3 +1,4 @@
+import Typography from '@components/typography';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { Spinner } from './spinner';
@@ -42,7 +43,9 @@ export const Sizes: Story = {
         }}
       >
         {sizes.map((size) => (
-          <span key={size}>{size}</span>
+          <Typography color="muted" key={size} size={4}>
+            {size}
+          </Typography>
         ))}
         {sizes.map((size) => (
           <Spinner key={size} {...args} size={size} />
@@ -67,7 +70,9 @@ export const Colors: Story = {
         }}
       >
         {colors.map((color) => (
-          <span key={color}>{color}</span>
+          <Typography color="muted" key={color} size={4}>
+            {color}
+          </Typography>
         ))}
         {colors.map((color) => (
           <div

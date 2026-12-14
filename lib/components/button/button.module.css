@@ -4,6 +4,7 @@
     gap: var(--unity-spacing-2);
     align-items: center;
     justify-content: center;
+    font-family: var(--unity-font-body);
     font-weight: 500;
     text-decoration: none;
     cursor: pointer;
