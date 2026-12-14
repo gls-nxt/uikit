@@ -12,6 +12,7 @@ export const AlertTitle = ({
   color,
   fontWeight = 'medium',
   size = 3,
+  variant = 'label',
   ...props
 }: AlertTitleProps) => (
   <Typography
@@ -19,6 +20,7 @@ export const AlertTitle = ({
     color={color}
     fontWeight={fontWeight}
     size={size}
+    variant={variant}
     {...props}
   >
     {children}

@@ -30,7 +30,16 @@ const meta = {
     color: {
       control: 'select',
       description: 'The color variant of the button.',
-      options: ['primary', 'secondary', 'tertiary', 'destructive', 'blurred'],
+      options: [
+        'primary',
+        'primary-light',
+        'secondary',
+        'tertiary',
+        'success',
+        'destructive',
+        'text',
+        'blurred',
+      ],
       table: {
         category: 'Appearance',
         defaultValue: { summary: 'primary' },
@@ -200,7 +209,16 @@ export const Colors: Story = {
   ...Default,
 
   render: function Render(args) {
-    const colors = ['primary', 'secondary', 'tertiary', 'destructive', 'blurred'] as const;
+    const colors = [
+      'primary',
+      'primary-light',
+      'secondary',
+      'tertiary',
+      'success',
+      'destructive',
+      'text',
+      'blurred',
+    ] as const;
 
     return (
       <div
@@ -208,7 +226,7 @@ export const Colors: Story = {
           alignItems: 'center',
           display: 'grid',
           gap: '16px',
-          gridTemplateColumns: 'repeat(5, max-content)',
+          gridTemplateColumns: `repeat(${colors.length}, max-content)`,
           justifyItems: 'center',
         }}
       >

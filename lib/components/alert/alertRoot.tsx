@@ -8,7 +8,7 @@ export type AlertRootProps = Prettify<HTMLAttributes<HTMLDivElement> & AlertVari
 
 export const AlertRoot = ({
   variant = 'info',
-  shadow = true,
+  shadow = false,
   className,
   children,
   ...props

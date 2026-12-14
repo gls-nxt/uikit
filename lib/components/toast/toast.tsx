@@ -23,6 +23,8 @@ export type ToastProps = Prettify<
       dismiss?: boolean;
     };
     close?: boolean;
+    /** Accessible name of the close button. */
+    closeLabel?: string;
     preserve?: boolean;
     prefix?: ReactElement | string;
     allowSwiping?: boolean;
@@ -35,6 +37,7 @@ export const Toast = ({
   'data-testid': dataTestId,
   action,
   close = true,
+  closeLabel = 'Close',
   preserve = false,
   prefix,
   title,
@@ -83,12 +86,12 @@ export const Toast = ({
             ) : null}
             {isSuccess && !prefix ? (
               <span className={styles.icon}>
-                <CheckIcon height={18} width={18} />
+                <CheckIcon height={20} width={20} />
               </span>
             ) : null}
             {isError && !prefix ? (
               <span className={styles.icon}>
-                <AlertCircleIcon height={18} width={18} />
+                <AlertCircleIcon height={20} width={20} />
               </span>
             ) : null}
           </div>
@@ -111,7 +114,7 @@ export const Toast = ({
                 className={styles.action}
                 color="secondary"
                 onClick={action?.onClick}
-                size="xs"
+                size="sm"
               >
                 {action.label}
               </Button>
@@ -121,7 +124,7 @@ export const Toast = ({
           {close ? (
             <ToastPrimitives.Close asChild>
               <Button
-                aria-label="toast-close-button"
+                aria-label={closeLabel}
                 className={styles.close}
                 color="tertiary"
                 data-toast-close

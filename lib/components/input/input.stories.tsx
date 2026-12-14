@@ -261,7 +261,7 @@ export const WithPopover: Story = {
           side="right"
           trigger={
             <IconButton
-              color="ghost"
+              color="text"
               icon={<InfoIcon aria-hidden="true" size="sm" />}
               label="More info"
               size="xs"
@@ -300,7 +300,7 @@ export const WithClearButton: Story = {
     slots: {
       suffix: (
         <IconButton
-          color="ghost"
+          color="text"
           icon={<XIcon aria-hidden="true" size="sm" />}
           label="Clear"
           onClick={action('clear-click')}

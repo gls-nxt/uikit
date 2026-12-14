@@ -1,4 +1,4 @@
-import { act, renderHook, waitFor } from '@testing-library/react';
+import { act, renderHook } from '@testing-library/react';
 import { describe, it, vi } from 'vitest';
 
 import { useToast } from './use-toast';
@@ -24,7 +24,7 @@ describe('toast', () => {
 
     const { result } = renderHook(useToasterState);
 
-    await waitFor(() => result.current.dismissAll());
+    await act(() => result.current.dismissAll());
     act(() => vi.advanceTimersByTime(2000));
   });
 
@@ -35,7 +35,7 @@ describe('toast', () => {
   it('returns id, update and dismiss functions', async () => {
     const { result } = renderHook(useToast);
 
-    const { id, update, dismiss } = await waitFor(() => result.current.toast({ title: 'title' }));
+    const { id, update, dismiss } = await act(() => result.current.toast({ title: 'title' }));
 
     expect(id).toBeDefined();
     expect(update).toBeDefined();
@@ -46,7 +46,7 @@ describe('toast', () => {
     const { result } = renderHook(useToast);
     const { result: toasterResult } = renderHook(useToasterState);
 
-    const { id } = await waitFor(() => result.current.toast({ title: 'test-title' }));
+    const { id } = await act(() => result.current.toast({ title: 'test-title' }));
 
     expect(toasterResult.current.toasts.find((item) => id === item.id)?.title).toBe('test-title');
   });
@@ -55,10 +55,10 @@ describe('toast', () => {
     const { result } = renderHook(useToast);
     const { result: toasterResult } = renderHook(useToasterState);
 
-    const { id: id1, dismiss } = await waitFor(() => result.current.toast({ title: 'first' }));
-    const { id: id2 } = await waitFor(() => result.current.toast({ title: 'second' }));
+    const { id: id1, dismiss } = await act(() => result.current.toast({ title: 'first' }));
+    const { id: id2 } = await act(() => result.current.toast({ title: 'second' }));
 
-    await waitFor(() => dismiss());
+    await act(() => dismiss());
 
     expect(toasterResult.current.toasts.find((item) => id1 === item.id)?.open).toBe(false);
     expect(toasterResult.current.toasts.find((item) => id2 === item.id)?.open).toBe(true);
@@ -73,9 +73,9 @@ describe('toast', () => {
     const { result } = renderHook(useToast);
     const { result: toasterResult } = renderHook(useToasterState);
 
-    const { id, update } = await waitFor(() => result.current.toast({ title: 'initial-title' }));
+    const { id, update } = await act(() => result.current.toast({ title: 'initial-title' }));
 
-    await waitFor(() => update({ id, title: 'updated-title' }));
+    await act(() => update({ id, title: 'updated-title' }));
 
     expect(toasterResult.current.toasts.find((item) => id === item.id)?.title).toBe(
       'updated-title',
@@ -90,7 +90,7 @@ describe('toast', () => {
       setTimeout(resolve, 2000);
     });
 
-    const { id } = await waitFor(() =>
+    const { id } = await act(() =>
       result.current.toast.promise(promise, {
         error: { title: 'error' },
         pending: { title: 'pending' },
@@ -113,7 +113,7 @@ describe('toast', () => {
       setTimeout(resolve, 2000);
     });
 
-    const { id } = await waitFor(() =>
+    const { id } = await act(() =>
       result.current.toast.promise(promise, {
         error: { title: 'error' },
         pending: { title: 'pending' },

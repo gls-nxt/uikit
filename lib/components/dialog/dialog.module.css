@@ -15,10 +15,10 @@
     margin: 0;
     overflow: visible;
     color: var(--unity-color-text-default);
-    background-color: var(--unity-color-surface-base-2);
+    background-color: var(--unity-color-surface-base-4);
     border: var(--unity-border-width-sm) solid var(--unity-color-border-subtle);
     border-radius: var(--unity-radius-xl) var(--unity-radius-xl) 0 0;
-    box-shadow: var(--uikit-shadow-md);
+    box-shadow: var(--uikit-shadow-lg);
     /* Closed state that the exit transition runs to. Entry uses the keyframes on [open]. */
     opacity: 0;
     transform: none;
@@ -147,10 +147,11 @@
 
   .dialogTitle {
     margin: 0;
-    font-size: var(--unity-font-size-24);
-    font-weight: 600;
-    line-height: calc(4 / 3);
-    letter-spacing: 0;
+    font-family: var(--unity-font-heading);
+    font-size: var(--unity-heading-3-font-size);
+    font-weight: var(--unity-font-weight-medium);
+    line-height: var(--unity-heading-3-line-height);
+    letter-spacing: var(--unity-heading-3-letter-spacing);
   }
 
   .dialogDescription {
@@ -183,6 +184,15 @@
     gap: var(--unity-spacing-3);
     justify-content: flex-end;
     padding: 0 var(--unity-spacing-6) var(--unity-spacing-6);
+  }
+
+  /* Footer buttons share the width. A single button takes the right half. */
+  .dialogFooter > * {
+    flex: 1 1 0;
+  }
+
+  .dialogFooter > :only-child {
+    flex: 0 1 calc(50% - var(--unity-spacing-3) / 2);
   }
 
   .visuallyHidden {
