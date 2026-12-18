@@ -142,11 +142,14 @@
 
   .dialogHeader {
     padding: var(--unity-spacing-6);
+    /* Reserve room for the absolute close button plus a 16px gap, so long titles never run under it. */
+    padding-right: calc(var(--unity-spacing-5) + 1.5rem + var(--unity-spacing-4));
     padding-bottom: 0;
   }
 
   .dialogTitle {
     margin: 0;
+    overflow-wrap: anywhere;
     font-size: var(--unity-font-size-24);
     font-weight: 600;
     line-height: calc(4 / 3);
