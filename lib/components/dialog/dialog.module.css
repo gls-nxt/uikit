@@ -142,6 +142,7 @@
 
   .dialogHeader {
     padding: var(--unity-spacing-6);
+    padding-right: calc(var(--unity-spacing-5) + 1.5rem + var(--unity-spacing-4));
     padding-bottom: 0;
   }
 
@@ -151,6 +152,7 @@
     font-weight: 600;
     line-height: calc(4 / 3);
     letter-spacing: 0;
+    overflow-wrap: anywhere;
   }
 
   .dialogDescription {
