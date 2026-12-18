@@ -149,11 +149,11 @@
 
   .dialogTitle {
     margin: 0;
-    overflow-wrap: anywhere;
     font-size: var(--unity-font-size-24);
     font-weight: 600;
     line-height: calc(4 / 3);
     letter-spacing: 0;
+    overflow-wrap: anywhere;
   }
 
   .dialogDescription {
